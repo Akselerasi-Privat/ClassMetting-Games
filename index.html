@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Deal Akademik - Class Meeting SMP</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Perspective 3D for Curtains & Cards */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .curtain-container {
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .curtain-container.open {
+            transform: rotateY(-110deg);
+        }
+
+        /* Stage Lighting Effects */
+        .stage-light {
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.2) 0%, rgba(9, 13, 22, 0) 70%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- TOP BAR / HEADER CONTROL -->
+    <header class="bg-slate-900/95 border-b border-amber-500/30 backdrop-blur-md sticky top-0 z-40 px-3 py-2.5">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+            
+            <!-- Logo & Title -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 text-slate-950 font-black text-lg flex items-center justify-center shadow-lg shadow-amber-500/20">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 font-display">
+                        SUPER DEAL <span class="text-cyan-400 font-sans text-[10px] block -mt-1 font-bold">CLASS MEETING EDITION</span>
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Scoreboard 6 Teams Tracker -->
+            <div id="scoreboard" class="flex flex-wrap items-center gap-1.5 bg-slate-950/80 p-1.5 px-2.5 rounded-2xl border border-slate-800 max-w-2xl overflow-x-auto">
+                <!-- Dynamically Populated JS -->
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="triggerBuzzerSound()" title="Bel Buzzer Kuis" class="px-2.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold shadow-lg transition flex items-center gap-1 text-xs border border-red-400/40 animate-pulse">
+                    <i class="fa-solid fa-bell text-sm"></i> <span>BUZZER</span>
+                </button>
+                <button onclick="openWheelModal()" title="Roda Acak Tim" class="px-2.5 py-2 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 text-purple-300 border border-purple-400/40 font-bold transition flex items-center gap-1 text-xs">
+                    <i class="fa-solid fa-compass text-sm"></i> <span class="hidden md:inline">Acak Tim</span>
+                </button>
+                <button onclick="openStandingsModal()" title="Papan Klasemen Peringkat" class="px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 font-bold transition flex items-center gap-1 text-xs">
+                    <i class="fa-solid fa-list-ol text-sm"></i> <span class="hidden md:inline">Klasemen</span>
+                </button>
+                <button onclick="openPodiumModal()" title="Podium Juara Akhir" class="px-2.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 font-bold transition flex items-center gap-1 text-xs">
+                    <i class="fa-solid fa-trophy text-sm"></i> <span class="hidden md:inline">Podium</span>
+                </button>
+                <button onclick="toggleAudio()" id="btn-audio" title="Mute/Unmute Audio" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 transition">
+                    <i class="fa-solid fa-volume-high text-sm"></i>
+                </button>
+                <button onclick="openBankModal()" title="Bank Soal & Pengaturan" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700 transition">
+                    <i class="fa-solid fa-folder-open text-sm"></i>
+                </button>
+                <button onclick="toggleFullscreen()" title="Layar Penuh" class="p-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold border border-amber-300 transition">
+                    <i class="fa-solid fa-expand text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- INTRO OVERLAY SCREEN -->
+    <div id="intro-screen" class="fixed inset-0 bg-slate-950/95 z-50 flex flex-col justify-center items-center p-6 text-center">
+        <div class="max-w-3xl w-full bg-slate-900/90 border-2 border-amber-500/60 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden backdrop-blur-xl">
+            <div class="absolute -top-24 -left-24 w-60 h-60 bg-amber-500/20 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -right-24 w-60 h-60 bg-purple-500/20 rounded-full blur-3xl"></div>
+            
+            <div class="inline-flex items-center gap-2 bg-amber-500/20 text-amber-300 border border-amber-400/40 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest mb-4">
+                <i class="fa-solid fa-trophy text-amber-400"></i> CLASS MEETING SMP • 100 SOAL UNIK
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl font-display font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-500 tracking-wide mb-3">
+                SUPER DEAL <span class="text-cyan-400 block font-sans text-2xl sm:text-4xl mt-1 font-bold">AKADEMIK</span>
+            </h1>
+
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8">
+                Kuis interaktif 6 Tim perwakilan Kelas 7, 8, dan 9! Dilengkapi 100 soal unik acak tanpa pengulangan. Kumpulkan poin terbanyak sampai babak akhir!
+            </p>
+
+            <button onclick="startShowIntro()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-black text-lg sm:text-xl shadow-2xl hover:scale-105 active:scale-95 transition duration-200 border-2 border-yellow-200 flex items-center gap-3 mx-auto">
+                <i class="fa-solid fa-play"></i> MULAI PERMAINAN
+            </button>
+        </div>
+    </div>
+
+    <!-- FLOATING SCORE ANIMATION CONTAINER -->
+    <div id="score-anim-container" class="fixed inset-0 pointer-events-none z-50 flex items-center justify-center"></div>
+
+    <!-- MAIN UNIFIED GAME ARENA -->
+    <main class="flex-1 max-w-6xl w-full mx-auto p-4 flex flex-col items-center justify-start gap-6 relative">
+        <div class="stage-light absolute inset-0 pointer-events-none"></div>
+
+        <!-- MAIN ARENA CARD -->
+        <section class="w-full bg-slate-900/95 border-2 border-amber-500/50 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md relative z-10">
+            
+            <!-- Quick Team Selector & Special Trigger Bar -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                <div class="w-full md:w-auto">
+                    <span class="text-[10px] text-amber-400 font-extrabold uppercase tracking-widest block mb-2 text-center md:text-left">
+                        <i class="fa-solid fa-hand-pointer mr-1"></i> PILIH TIM YANG SEDANG TAMPIL:
+                    </span>
+                    <div id="quick-team-selector" class="flex flex-wrap justify-center md:justify-start gap-1.5 sm:gap-2">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <button onclick="triggerSpecialEvent()" class="px-4 py-2.5 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg border border-pink-400/40 hover:scale-105 active:scale-95 transition flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-gift text-yellow-300 animate-bounce"></i> KOTAK MISTERI MANUAL
+                </button>
+            </div>
+
+            <!-- Lifelines / Bantuan Tim Bar -->
+            <div class="mt-4 p-3 bg-slate-950/80 rounded-2xl border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-400">
+                    <i class="fa-solid fa-life-ring text-amber-400"></i>
+                    <span>KARTU BANTUAN (<span id="active-team-label" class="text-amber-300 font-extrabold">Tim 7A</span>):</span>
+                </div>
+                <div id="lifelines-container" class="flex flex-wrap items-center gap-2">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Question & Category Display Header -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-6">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="main-badge-category" class="px-3.5 py-1.5 bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 rounded-full text-xs font-bold uppercase tracking-wider">
+                        Umum
+                    </span>
+                    <span id="main-badge-modifier" class="px-3.5 py-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded-full text-xs font-extrabold uppercase tracking-wider animate-pulse">
+                        🎲 POIN NORMAL: 100
+                    </span>
+                    <span id="remaining-questions-badge" class="px-3.5 py-1.5 bg-slate-800 text-slate-300 border border-slate-700 rounded-full text-xs font-bold tracking-wider" title="Sisa soal yang belum keluar">
+                        <i class="fa-solid fa-layer-group text-amber-400 mr-1"></i> Sisa Soal: 100/100
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <label class="text-xs text-slate-400 font-bold hidden sm:inline">Filter Kategori:</label>
+                    <select id="main-category-filter" onchange="generateMainQuestion()" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-1.5 outline-none focus:border-amber-400">
+                        <option value="ALL">Semua Kategori</option>
+                        <option value="Umum">Umum</option>
+                        <option value="Sains">Sains</option>
+                        <option value="Islam">Islam</option>
+                        <option value="Matematika">Matematika</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Main Question Box -->
+            <div class="my-8 text-center px-4 min-h-[120px] flex flex-col items-center justify-center">
+                <h2 id="main-question-text" class="text-xl sm:text-3xl font-extrabold text-slate-100 leading-relaxed">
+                    Tekan "Acak Soal Baru" untuk mulai mengambil soal!
+                </h2>
+            </div>
+
+            <!-- Timer & Answer Box -->
+            <div class="flex flex-col items-center gap-3">
+                <div id="main-timer" class="text-4xl sm:text-5xl font-display font-black text-amber-400 bg-slate-950 px-8 py-2 rounded-2xl border-2 border-amber-500/40 shadow-inner transition-colors">
+                    20
+                </div>
+
+                <!-- Preset & Kontrol Cepat Timer -->
+                <div class="flex flex-wrap items-center justify-center gap-1.5">
+                    <button onclick="startMainTimer(10)" title="Timer Cepat Babak Rebutan" class="px-2.5 py-1 bg-red-950/70 hover:bg-red-800/80 text-red-300 border border-red-500/40 rounded-lg text-xs font-bold transition">
+                        <i class="fa-solid fa-bolt mr-1"></i>10s (Rebutan)
+                    </button>
+                    <button onclick="startMainTimer(20)" title="Timer Standar Hafalan" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 rounded-lg text-xs font-bold transition">
+                        20s (Reguler)
+                    </button>
+                    <button onclick="startMainTimer(40)" title="Timer Soal Hitungan / Matematika" class="px-2.5 py-1 bg-cyan-950/70 hover:bg-cyan-800/80 text-cyan-300 border border-cyan-500/40 rounded-lg text-xs font-bold transition">
+                        40s (Hitungan)
+                    </button>
+                    <button onclick="addExtraTime(10)" title="Tambah Waktu 10 Detik" class="px-2.5 py-1 bg-emerald-950/70 hover:bg-emerald-800/80 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold transition">
+                        +10s
+                    </button>
+                    <button onclick="stopMainTimer()" title="Hentikan Timer" class="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-700 rounded-lg text-xs font-bold transition">
+                        <i class="fa-solid fa-pause"></i>
+                    </button>
+                </div>
+
+                <div id="main-answer-box" class="hidden w-full max-w-xl bg-emerald-950/70 border border-emerald-500/50 rounded-2xl p-4 text-center backdrop-blur-md">
+                    <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider block mb-1">KUNCI JAWABAN JURI:</span>
+                    <p id="main-answer-text" class="text-lg font-bold text-emerald-200">-</p>
+                </div>
+            </div>
+
+            <!-- Main Actions & Scoring Buttons -->
+            <div class="mt-8 pt-6 border-t border-slate-800 flex flex-wrap justify-center items-center gap-3">
+                <button onclick="generateMainQuestion()" class="px-5 py-3 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black rounded-xl text-sm shadow-xl hover:scale-105 active:scale-95 transition">
+                    <i class="fa-solid fa-dice mr-1.5"></i> ACAK SOAL BARU
+                </button>
+                <button id="btn-start-timer" onclick="startMainTimer()" class="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold rounded-xl text-sm border border-slate-700 transition">
+                    <i class="fa-solid fa-stopwatch mr-1.5"></i> MULAI TIMER (20s)
+                </button>
+                <button onclick="toggleMainAnswer()" class="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-sm border border-slate-700 transition">
+                    <i class="fa-solid fa-eye mr-1.5"></i> INTIP JAWABAN
+                </button>
+                
+                <div class="w-full sm:w-auto flex justify-center gap-2 mt-2 sm:mt-0">
+                    <button onclick="processAnswerResult(true)" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl text-sm shadow-lg hover:scale-105 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-check text-lg"></i> BENAR
+                    </button>
+                    <button onclick="processAnswerResult(false)" class="px-6 py-3 bg-red-600 hover:bg-red-500 text-white font-black rounded-xl text-sm shadow-lg hover:scale-105 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-xmark text-lg"></i> SALAH
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800 p-3 text-center text-xs text-slate-500 z-10">
+        Super Deal Akademik • Class Meeting SMP • Unified Stage & Interactive Wheel Edition
+    </footer>
+
+    <!-- ================= MODAL KLASEMEN / STANDINGS ================= -->
+    <div id="modal-standings" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-amber-500/60 rounded-3xl p-6 sm:p-8 max-w-xl w-full shadow-2xl relative">
+            <div class="flex justify-between items-center mb-6 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-list-ol text-amber-400 text-2xl"></i>
+                    <h3 class="text-xl font-bold text-slate-100">Papan Klasemen Sementara</h3>
+                </div>
+                <button onclick="closeStandingsModal()" class="text-slate-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="standings-list" class="space-y-3 mb-6">
+                <!-- Dynamically populated rankings -->
+            </div>
+
+            <div class="text-center pt-2">
+                <button onclick="closeStandingsModal()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-sm">
+                    Tutup Papan Klasemen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL RODA PUTAR TIM (WHEEL SPIN) ================= -->
+    <div id="modal-wheel" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-purple-500/60 rounded-3xl p-6 max-w-md w-full shadow-2xl relative text-center flex flex-col items-center">
+            <div class="flex justify-between items-center w-full mb-4 pb-2 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-compass text-purple-400 text-xl"></i>
+                    <h3 class="text-lg font-bold text-slate-100">Roda Acak Tim Tampil</h3>
+                </div>
+                <button onclick="closeWheelModal()" class="text-slate-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Canvas Wheel -->
+            <div class="relative my-4">
+                <div class="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[20px] border-t-amber-400 absolute -top-4 left-1/2 -translate-x-1/2 z-20 drop-shadow-md"></div>
+                <canvas id="wheel-canvas" width="280" height="280" class="rounded-full shadow-2xl border-4 border-slate-800"></canvas>
+            </div>
+
+            <button onclick="spinWheel()" id="btn-spin" class="mt-4 px-8 py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-black rounded-xl text-base shadow-xl hover:scale-105 active:scale-95 transition">
+                <i class="fa-solid fa-rotate-right mr-1"></i> PUTAR RODA!
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MODAL PODIUM JUARA (GRAND FINALE) ================= -->
+    <div id="modal-podium" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-amber-500/70 rounded-3xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl text-center relative overflow-hidden">
+            <div class="flex justify-between items-center mb-6 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-trophy text-amber-400 text-2xl"></i>
+                    <h3 class="text-xl font-black text-amber-300 font-display">PODIUM JUARA CLASS MEETING</h3>
+                </div>
+                <button onclick="closePodiumModal()" class="text-slate-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Podium Graphic Steps -->
+            <div id="podium-container" class="flex justify-center items-end gap-2 sm:gap-4 my-8 h-64">
+                <!-- Dynamic Podium via JS -->
+            </div>
+
+            <button onclick="closePodiumModal()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-sm shadow-lg">
+                Tutup Panggung Podium
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MODAL BANK SOAL ================= -->
+    <div id="modal-bank-soal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-cyan-500/60 rounded-3xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl relative max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-folder-open text-cyan-400 text-2xl"></i>
+                    <h3 class="text-xl font-bold text-slate-100">Bank Soal (<span id="total-q-count" class="text-cyan-400">0</span>) • Terpakai: <span id="used-q-count" class="text-amber-400">0</span></h3>
+                </div>
+                <button onclick="closeBankModal()" class="text-slate-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 mb-4 space-y-3">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Tambah Soal Baru</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <select id="new-q-cat" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl p-2 outline-none">
+                        <option value="Umum">Umum</option>
+                        <option value="Sains">Sains</option>
+                        <option value="Islam">Islam</option>
+                        <option value="Matematika">Matematika</option>
+                    </select>
+                    <input id="new-q-text" type="text" placeholder="Pertanyaan..." class="sm:col-span-2 bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl p-2 outline-none">
+                </div>
+                <div class="flex gap-2">
+                    <input id="new-q-ans" type="text" placeholder="Jawaban Singkat..." class="flex-1 bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl p-2 outline-none">
+                    <button onclick="addNewQuestion()" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-xl transition">
+                        <i class="fa-solid fa-plus mr-1"></i> Tambah
+                    </button>
+                </div>
+            </div>
+
+            <div id="q-list-container" class="flex-1 overflow-y-auto space-y-2 pr-1 max-h-[300px]">
+                <!-- Populated via JS -->
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap justify-between items-center gap-2">
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="resetUsedQuestions()" class="text-xs text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-arrows-rotate"></i> Reset Riwayat Soal Terpakai
+                    </button>
+                    <button onclick="resetAllScores()" class="text-xs text-red-400 hover:text-red-300 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-left"></i> Reset Poin Tim ke 100
+                    </button>
+                </div>
+                <button onclick="closeBankModal()" class="px-5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL SPECIAL EVENT / KOTAK MISTERI ================= -->
+    <div id="modal-special-event" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-purple-500/70 rounded-3xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl text-center relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 bg-purple-500/20 text-purple-300 border border-purple-400/40 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> EVENT SPESIAL CLASS MEETING
+            </div>
+
+            <h3 class="text-2xl sm:text-4xl font-black font-display text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-300 to-amber-300 mb-2">
+                KOTAK MISTERI SPESIAL!
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 mb-6">Pilih salah satu kotak kejutan untuk tim yang sedang bertanding!</p>
+
+            <div id="mystery-boxes-container" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <!-- Dynamic via JS -->
+            </div>
+
+            <div class="flex justify-center gap-3">
+                <button onclick="closeSpecialEventModal()" class="px-6 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl border border-slate-700">
+                    Tutup Event Spesial
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT GAME LOGIC -->
+    <script>
+        /* ================= AUDIO SYNTHESIZER (Web Audio API) ================= */
+        class SoundEffects {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+
+            playTone(freq, type, duration, delay = 0) {
+                if (this.muted) return;
+                this.init();
+                setTimeout(() => {
+                    try {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = type;
+                        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                        gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + duration);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start();
+                        osc.stop(this.ctx.currentTime + duration);
+                    } catch(e){}
+                }, delay);
+            }
+
+            buzzer() {
+                if (this.muted) return;
+                this.init();
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(140, this.ctx.currentTime);
+                    gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.6);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + 0.6);
+                } catch(e){}
+            }
+
+            fanfare() {
+                const notes = [261.63, 329.63, 392.00, 523.25];
+                notes.forEach((n, i) => this.playTone(n, 'triangle', 0.3, i * 120));
+            }
+
+            zonk() {
+                const notes = [300, 260, 220, 180];
+                notes.forEach((n, i) => this.playTone(n, 'sawtooth', 0.4, i * 180));
+            }
+
+            tick() {
+                this.playTone(800, 'sine', 0.05);
+            }
+
+            curtainOpen() {
+                this.playTone(400, 'sine', 0.2);
+                this.playTone(600, 'sine', 0.3, 150);
+            }
+
+            deal() {
+                this.playTone(523.25, 'sine', 0.15);
+                this.playTone(659.25, 'sine', 0.25, 100);
+            }
+        }
+
+        const sfx = new SoundEffects();
+
+        function toggleAudio() {
+            sfx.muted = !sfx.muted;
+            const btn = document.getElementById('btn-audio');
+            if (btn) {
+                btn.innerHTML = sfx.muted 
+                    ? '<i class="fa-solid fa-volume-xmark text-sm text-slate-500"></i>' 
+                    : '<i class="fa-solid fa-volume-high text-sm text-amber-400"></i>';
+            }
+        }
+
+        function triggerBuzzerSound() {
+            sfx.buzzer();
+            showFloatingScoreFX('🔔 BUZZER!', 'text-red-500');
+        }
+
+        function startShowIntro() {
+            const intro = document.getElementById('intro-screen');
+            if (intro) intro.classList.add('hidden');
+            sfx.fanfare();
+        }
+
+        /* ================= GAME STATE & 100 BANK SOAL UNIK SMP ================= */
+        let teams = [
+            { id: 1, name: 'Tim 7A', score: 100, lifelines: { suporter: false, tukar: false, lempar: false } },
+            { id: 2, name: 'Tim 7B', score: 100, lifelines: { suporter: false, tukar: false, lempar: false } },
+            { id: 3, name: 'Tim 8A', score: 100, lifelines: { suporter: false, tukar: false, lempar: false } },
+            { id: 4, name: 'Tim 8B', score: 100, lifelines: { suporter: false, tukar: false, lempar: false } },
+            { id: 5, name: 'Tim 9A', score: 100, lifelines: { suporter: false, tukar: false, lempar: false } },
+            { id: 6, name: 'Tim 9B', score: 100, lifelines: { suporter: false, tukar: false, lempar: false } }
+        ];
+
+        let activeTeamId = 1; // Default Team 7A
+        let currentModifier = 'NORMAL'; 
+
+        // 100 Soal Unik Khusus Jenjang SMP (25 Umum, 25 Sains, 25 Islam, 25 Matematika)
+        const defaultQuestions = [
+            // ================= KATEGORI: UMUM (1 - 25) =================
+            { id: 1, category: 'Umum', question: 'Siapakah tokoh pencipta lagu kebangsaan Indonesia Raya?', answer: 'W.R. Supratman' },
+            { id: 2, category: 'Umum', question: 'Ibu kota negara Indonesia yang baru di Kalimantan Timur dinamakan?', answer: 'IKN Nusantara' },
+            { id: 3, category: 'Umum', question: 'Mata uang resmi negara Jepang adalah?', answer: 'Yen' },
+            { id: 4, category: 'Umum', question: 'Benua terbesar di dunia berdasarkan luas wilayahnya adalah benua?', answer: 'Benua Asia' },
+            { id: 5, category: 'Umum', question: 'Hari Kemerdekaan Republik Indonesia diperingati setiap tanggal?', answer: '17 Agustus' },
+            { id: 6, category: 'Umum', question: 'Semboyan negara Indonesia yang tertulis pada pita cengkeraman Garuda Pancasila adalah?', answer: 'Bhinneka Tunggal Ika' },
+            { id: 7, category: 'Umum', question: 'Siapakah Wakil Presiden pertama Republik Indonesia?', answer: 'Drs. Mohammad Hatta' },
+            { id: 8, category: 'Umum', question: 'Gunung tertinggi di Pulau Jawa adalah?', answer: 'Gunung Semeru' },
+            { id: 9, category: 'Umum', question: 'Danau vulkanik terbesar di Indonesia yang terletak di Sumatera Utara adalah?', answer: 'Danau Toba' },
+            { id: 10, category: 'Umum', question: 'Organisasi negara-negara di kawasan Asia Tenggara disebut?', answer: 'ASEAN' },
+            { id: 11, category: 'Umum', question: 'Tari Saman yang terkenal dengan gerakan tepuk tangan cepat berasal dari provinsi?', answer: 'Aceh' },
+            { id: 12, category: 'Umum', question: 'Candi Buddha terbesar di dunia yang terletak di Magelang, Jawa Tengah adalah?', answer: 'Candi Borobudur' },
+            { id: 13, category: 'Umum', question: 'Bapak Pendidikan Nasional Indonesia yang mendirikan Taman Siswa adalah?', answer: 'Ki Hajar Dewantara' },
+            { id: 14, category: 'Umum', question: 'Negara di Asia Tenggara yang tidak pernah dijajah oleh bangsa Eropa adalah?', answer: 'Thailand' },
+            { id: 15, category: 'Umum', question: 'Samudra terluas di permukaan Bumi adalah?', answer: 'Samudra Pasifik' },
+            { id: 16, category: 'Umum', question: 'Peristiwa Sumpah Pemuda terjadi pada tanggal 28 Oktober tahun?', answer: '1928' },
+            { id: 17, category: 'Umum', question: 'Alat musik tradisional khas Jawa Barat yang terbuat dari bambu dan digoyangkan adalah?', answer: 'Angklung' },
+            { id: 18, category: 'Umum', question: 'Hewan purba endemik Indonesia yang hanya hidup di Pulau Komodo dan sekitarnya adalah?', answer: 'Komodo' },
+            { id: 19, category: 'Umum', question: 'Julukan "Negeri Tirai Bambu" diberikan untuk negara?', answer: 'Tiongkok (China)' },
+            { id: 20, category: 'Umum', question: 'Sungai terpanjang di Indonesia yang berada di Kalimantan Barat adalah?', answer: 'Sungai Kapuas' },
+            { id: 21, category: 'Umum', question: 'Hari Pahlawan Nasional di Indonesia diperingati setiap tanggal?', answer: '10 November' },
+            { id: 22, category: 'Umum', question: 'Rumah adat Tongkonan berasal dari daerah?', answer: 'Toraja (Sulawesi Selatan)' },
+            { id: 23, category: 'Umum', question: 'Pulau terbesar di Indonesia (yang wilayahnya sepenuhnya milik Indonesia) adalah?', answer: 'Pulau Papua' },
+            { id: 24, category: 'Umum', question: 'Garis khayal yang membelah Bumi menjadi belahan utara dan selatan disebut garis?', answer: 'Garis Khatulistiwa (Ekuator)' },
+            { id: 25, category: 'Umum', question: 'Penemu telepon pertama kali adalah?', answer: 'Alexander Graham Bell' },
+
+            // ================= KATEGORI: SAINS (26 - 50) =================
+            { id: 26, category: 'Sains', question: 'Proses pembuatan makanan pada tumbuhan hijau dengan bantuan cahaya matahari disebut?', answer: 'Fotosintesis' },
+            { id: 27, category: 'Sains', question: 'Zat hijau daun yang berperan penting dalam menangkap cahaya matahari adalah?', answer: 'Klorofil' },
+            { id: 28, category: 'Sains', question: 'Gas yang kita hirup saat bernapas untuk metabolisme tubuh adalah?', answer: 'Oksigen (O2)' },
+            { id: 29, category: 'Sains', question: 'Planet terdekat dari Matahari dalam sistem Tata Surya kita adalah?', answer: 'Merkurius' },
+            { id: 30, category: 'Sains', question: 'Alat untuk mengukur suhu suatu benda atau ruangan dinamakan?', answer: 'Termometer' },
+            { id: 31, category: 'Sains', question: 'Satuan Internasional (SI) untuk besaran gaya adalah?', answer: 'Newton (N)' },
+            { id: 32, category: 'Sains', question: 'Bagian darah manusia yang berfungsi mengangkut oksigen ke seluruh tubuh adalah?', answer: 'Sel darah merah (Eritrosit)' },
+            { id: 33, category: 'Sains', question: 'Perubahan wujud benda dari gas menjadi cair disebut?', answer: 'Mengembun (Kondensasi)' },
+            { id: 34, category: 'Sains', question: 'Planet terbesar dalam sistem Tata Surya kita adalah?', answer: 'Jupiter' },
+            { id: 35, category: 'Sains', question: 'Organ tubuh manusia yang berfungsi memompa darah ke seluruh tubuh adalah?', answer: 'Jantung' },
+            { id: 36, category: 'Sains', question: 'Bagian tumbuhan yang berfungsi menyerap air dan mineral dari dalam tanah adalah?', answer: 'Akar' },
+            { id: 37, category: 'Sains', question: 'Tulang terpanjang dan terkuat pada tubuh manusia adalah?', answer: 'Tulang paha (Femur)' },
+            { id: 38, category: 'Sains', question: 'Hubungan timbal balik antara dua makhluk hidup yang saling menguntungkan disebut simbiosis?', answer: 'Simbiosis Mutualisme' },
+            { id: 39, category: 'Sains', question: 'Rumus kimia untuk senyawa air murni adalah?', answer: 'H2O' },
+            { id: 40, category: 'Sains', question: 'Alat optik yang digunakan untuk melihat benda-benda yang sangat kecil (mikroskopis) adalah?', answer: 'Mikroskop' },
+            { id: 41, category: 'Sains', question: 'Proses keluarnya uap air dari permukaan daun tumbuhan disebut?', answer: 'Transpirasi' },
+            { id: 42, category: 'Sains', question: 'Vitamin yang banyak diproduksi kulit saat terkena sinar matahari pagi adalah?', answer: 'Vitamin D' },
+            { id: 43, category: 'Sains', question: 'Benda langit yang memiliki ekor bercahaya saat mendekati Matahari disebut?', answer: 'Komet' },
+            { id: 44, category: 'Sains', question: 'Peristiwa gerhana matahari terjadi ketika posisi Bulan berada di antara?', answer: 'Matahari dan Bumi' },
+            { id: 45, category: 'Sains', question: 'Hewan yang dapat hidup di dua alam, yaitu di darat dan di air, termasuk kelas?', answer: 'Amfibi' },
+            { id: 46, category: 'Sains', question: 'Lapisan atmosfer Bumi yang melindungi makhluk hidup dari radiasi sinar ultraviolet adalah?', answer: 'Lapisan Ozon' },
+            { id: 47, category: 'Sains', question: 'Bagian mata yang berfungsi mengatur banyak sedikitnya cahaya yang masuk adalah?', answer: 'Pupil (dibantu Iris)' },
+            { id: 48, category: 'Sains', question: 'Perpindahan panas tanpa memerlukan zat perantara (medium) disebut?', answer: 'Radiasi' },
+            { id: 49, category: 'Sains', question: 'Hewan pemakan tumbuhan saja digolongkan ke dalam kelompok?', answer: 'Herbivora' },
+            { id: 50, category: 'Sains', question: 'Satuan Internasional (SI) untuk kuat arus listrik adalah?', answer: 'Ampere (A)' },
+
+            // ================= KATEGORI: ISLAM (51 - 75) =================
+            { id: 51, category: 'Islam', question: 'Malaikat yang bertugas menyampaikan wahyu dari Allah SWT kepada para nabi adalah?', answer: 'Malaikat Jibril' },
+            { id: 52, category: 'Islam', question: 'Surah pertama yang terdapat dalam mushaf Al-Qur\'an adalah surah?', answer: 'Al-Fatihah' },
+            { id: 53, category: 'Islam', question: 'Rukun Islam yang ke-3 adalah?', answer: 'Membayar Zakat' },
+            { id: 54, category: 'Islam', question: 'Nabi terakhir yang diutus oleh Allah SWT sebagai penutup para nabi (Khatamul Anbiya) adalah?', answer: 'Nabi Muhammad SAW' },
+            { id: 55, category: 'Islam', question: 'Peristiwa perjalanan malam Nabi Muhammad SAW dari Masjidil Haram ke Masjidil Aqsa dinamakan?', answer: 'Isra Miraj' },
+            { id: 56, category: 'Islam', question: 'Kitab suci yang diturunkan Allah SWT kepada Nabi Daud AS adalah?', answer: 'Kitab Zabur' },
+            { id: 57, category: 'Islam', question: 'Surah terpanjang dalam Al-Qur\'an yang terdiri dari 286 ayat adalah?', answer: 'Al-Baqarah' },
+            { id: 58, category: 'Islam', question: 'Malaikat yang bertugas menjaga pintu surga adalah?', answer: 'Malaikat Ridwan' },
+            { id: 59, category: 'Islam', question: 'Sahabat Nabi Muhammad SAW yang menjadi Khalifah pertama setelah wafatnya Rasulullah adalah?', answer: 'Abu Bakar Ash-Shiddiq' },
+            { id: 60, category: 'Islam', question: 'Shalat sunnah yang dikerjakan pada malam hari di bulan Ramadhan disebut?', answer: 'Shalat Tarawih' },
+            { id: 61, category: 'Islam', question: 'Nabi yang diberi mukjizat oleh Allah SWT dapat membelah Laut Merah dengan tongkatnya adalah?', answer: 'Nabi Musa AS' },
+            { id: 62, category: 'Islam', question: 'Bulan ke-9 dalam kalender Hijriah di mana umat Islam wajib berpuasa adalah?', answer: 'Bulan Ramadhan' },
+            { id: 63, category: 'Islam', question: 'Gelar "Al-Amin" yang diberikan kepada Nabi Muhammad SAW memiliki arti?', answer: 'Orang yang dapat dipercaya' },
+            { id: 64, category: 'Islam', question: 'Surah terpendek dalam Al-Qur\'an yang hanya terdiri dari 3 ayat adalah?', answer: 'Al-Kautsar' },
+            { id: 65, category: 'Islam', question: 'Shalat fardhu yang jumlah rakaatnya paling sedikit (2 rakaat) adalah?', answer: 'Shalat Subuh' },
+            { id: 66, category: 'Islam', question: 'Ibadah mengelilingi Ka\'bah sebanyak tujuh kali saat haji atau umrah disebut?', answer: 'Thawaf' },
+            { id: 67, category: 'Islam', question: 'Nabi yang diuji dengan penyakit kulit bertahun-tahun namun tetap sabar adalah?', answer: 'Nabi Ayyub AS' },
+            { id: 68, category: 'Islam', question: 'Hukum bacaan nun mati atau tanwin bertemu huruf Ba (ب) dalam ilmu tajwid disebut?', answer: 'Iqlab' },
+            { id: 69, category: 'Islam', question: 'Kota tempat Nabi Muhammad SAW hijrah dan dimakamkan adalah?', answer: 'Kota Madinah' },
+            { id: 70, category: 'Islam', question: 'Malaikat yang bertugas mencatat amal kebaikan manusia adalah?', answer: 'Malaikat Raqib' },
+            { id: 71, category: 'Islam', question: 'Rukun Iman yang ke-5 adalah percaya kepada?', answer: 'Hari Akhir (Hari Kiamat)' },
+            { id: 72, category: 'Islam', question: 'Zakat yang wajib dikeluarkan setiap muslim menjelang Hari Raya Idul Fitri disebut?', answer: 'Zakat Fitrah' },
+            { id: 73, category: 'Islam', question: 'Asmaul Husna "Al-Khaliq" memiliki arti Allah Maha?', answer: 'Maha Pencipta' },
+            { id: 74, category: 'Islam', question: 'Nabi yang membangun kapal besar atas perintah Allah untuk menyelamatkan umatnya dari banjir bandang adalah?', answer: 'Nabi Nuh AS' },
+            { id: 75, category: 'Islam', question: 'Shalat sunnah dua rakaat yang dikerjakan ketika baru memasuki masjid sebelum duduk disebut?', answer: 'Shalat Tahiyatul Masjid' },
+
+            // ================= KATEGORI: MATEMATIKA (76 - 100) =================
+            { id: 76, category: 'Matematika', question: 'Berapakah hasil dari (15 × 4) - 25?', answer: '35' },
+            { id: 77, category: 'Matematika', question: 'Sebuah persegi memiliki panjang sisi 9 cm. Berapakah luas persegi tersebut?', answer: '81 cm²' },
+            { id: 78, category: 'Matematika', question: 'Berapakah nilai dari akar pangkat dua dari 144 (√144)?', answer: '12' },
+            { id: 79, category: 'Matematika', question: 'Berapakah 20% dari 500?', answer: '100' },
+            { id: 80, category: 'Matematika', question: 'Sudut siku-siku memiliki besar sudut tepat sebesar berapa derajat?', answer: '90°' },
+            { id: 81, category: 'Matematika', question: 'Berapakah jumlah besar ketiga sudut dalam sebuah segitiga?', answer: '180°' },
+            { id: 82, category: 'Matematika', question: 'Jika 3x + 5 = 20, berapakah nilai x?', answer: '5' },
+            { id: 83, category: 'Matematika', question: 'Berapakah hasil dari (-12) + 28 - (-4)?', answer: '20' },
+            { id: 84, category: 'Matematika', question: 'Sebuah persegi panjang memiliki panjang 12 cm dan lebar 5 cm. Berapakah kelilingnya?', answer: '34 cm' },
+            { id: 85, category: 'Matematika', question: 'Berapakah nilai dari 2 pangkat 5 (2⁵)?', answer: '32' },
+            { id: 86, category: 'Matematika', question: 'Bilangan prima terkecil yang juga merupakan bilangan genap adalah?', answer: '2' },
+            { id: 87, category: 'Matematika', question: 'Sebuah kubus memiliki panjang rusuk 4 cm. Berapakah volume kubus tersebut?', answer: '64 cm³' },
+            { id: 88, category: 'Matematika', question: 'Berapakah KPK (Kelipatan Persekutuan Terkecil) dari 6 dan 8?', answer: '24' },
+            { id: 89, category: 'Matematika', question: 'Berapakah FPB (Faktor Persekutuan Terbesar) dari 18 dan 24?', answer: '6' },
+            { id: 90, category: 'Matematika', question: 'Jika harga sebuah buku Rp 40.000 mendapat diskon 25%, berapa rupiah besar potongannya?', answer: 'Rp 10.000' },
+            { id: 91, category: 'Matematika', question: 'Sebuah segitiga memiliki alas 10 cm dan tinggi 8 cm. Berapakah luasnya?', answer: '40 cm²' },
+            { id: 92, category: 'Matematika', question: 'Berapakah hasil dari 3/4 + 1/2 dalam bentuk pecahan desimal?', answer: '1,25' },
+            { id: 93, category: 'Matematika', question: 'Dalam teorema Pythagoras, jika sisi siku-siku segitiga adalah 3 cm dan 4 cm, berapa panjang sisi miringnya?', answer: '5 cm' },
+            { id: 94, category: 'Matematika', question: 'Berapakah nilai dari akar pangkat tiga dari 27 (∛27)?', answer: '3' },
+            { id: 95, category: 'Matematika', question: 'Jika sebuah mobil melaju dengan kecepatan 60 km/jam selama 2,5 jam, berapa km jarak yang ditempuh?', answer: '150 km' },
+            { id: 96, category: 'Matematika', question: 'Berapakah jumlah rusuk yang dimiliki oleh bangun ruang balok?', answer: '12 rusuk' },
+            { id: 97, category: 'Matematika', question: 'Berapakah hasil dari 150 : (-5) × 2?', answer: '-60' },
+            { id: 98, category: 'Matematika', question: 'Nilai tengah dari kumpulan data yang telah diurutkan dalam statistika disebut?', answer: 'Median' },
+            { id: 99, category: 'Matematika', question: 'Sebuah lingkaran memiliki jari-jari 7 cm (π = 22/7). Berapakah keliling lingkaran tersebut?', answer: '44 cm' },
+            { id: 100, category: 'Matematika', question: 'Berapakah hasil dari 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10?', answer: '55' }
+        ];
+
+        let questionBank = [...defaultQuestions];
+        let usedQuestionIds = new Set(); // Menyimpan ID soal yang sudah pernah keluar agar tidak berulang
+        let currentMainQuestion = null;
+        let timerInterval = null;
+        let currentTimerDuration = 20;
+        let remainingTime = 20;
+
+        const mysteryRewardsPool = [
+            { title: 'SUPER BONUS!', desc: '+200 Poin Langsung', icon: 'fa-gift', color: 'text-amber-400', action: (team) => updateScore(team.id, 200) },
+            { title: 'DOUBLE POIN 2X', desc: 'Poin Tim Dikali 2!', icon: 'fa-bolt', color: 'text-yellow-300', action: (team) => { team.score *= 2; renderScoreboard(); showFloatingScoreFX(`${team.name} MULTIPLIER 2X!`, 'text-yellow-300'); } },
+            { title: 'CURI POIN!', desc: 'Curi 100 Poin dari Tim Teratas', icon: 'fa-mask', color: 'text-cyan-400', action: (team) => stealPointFromTop(team.id, 100) },
+            { title: 'TAWARAN DEAL HOST!', desc: '+150 Poin atau Snack Jumbo', icon: 'fa-handshake', color: 'text-pink-400', action: (team) => updateScore(team.id, 150) },
+            { title: 'ZONK KOTAK!', desc: 'Potong 50 Poin Tim', icon: 'fa-poop', color: 'text-amber-700', action: (team) => updateScore(team.id, -50) }
+        ];
+
+        /* ================= INIT & SCOREBOARD ================= */
+        window.onload = function() {
+            renderScoreboard();
+            renderTeamQuickSelector();
+            renderLifelines();
+            renderQuestionList();
+            generateMainQuestion();
+            drawWheelCanvas(0);
+        };
+
+        function updateRemainingCounter() {
+            const filterEl = document.getElementById('main-category-filter');
+            const catFilter = filterEl ? filterEl.value : 'ALL';
+            
+            const pool = catFilter === 'ALL' 
+                ? questionBank 
+                : questionBank.filter(q => q.category === catFilter);
+            
+            const unusedCount = pool.filter(q => !usedQuestionIds.has(q.id)).length;
+            const badge = document.getElementById('remaining-questions-badge');
+            if (badge) {
+                badge.innerHTML = `<i class="fa-solid fa-layer-group text-amber-400 mr-1"></i> Sisa Soal: ${unusedCount}/${pool.length}`;
+            }
+
+            const usedEl = document.getElementById('used-q-count');
+            if (usedEl) usedEl.innerText = usedQuestionIds.size;
+        }
+
+        function renderScoreboard() {
+            const container = document.getElementById('scoreboard');
+            if (!container) return;
+            container.innerHTML = teams.map(team => `
+                <div class="flex items-center gap-1 ${team.id === activeTeamId ? 'bg-amber-500/20 border-amber-400' : 'bg-slate-900/90 border-slate-700'} px-2 py-0.5 rounded-xl border text-xs shrink-0 transition">
+                    <span class="font-bold text-slate-300">${team.name}:</span>
+                    <span class="font-display font-black text-amber-400">${team.score}</span>
+                    <div class="flex gap-0.5 ml-1">
+                        <button onclick="updateScore(${team.id}, 50)" class="bg-emerald-950 hover:bg-emerald-600 text-emerald-300 px-1 rounded font-bold">+</button>
+                        <button onclick="updateScore(${team.id}, -50)" class="bg-red-950 hover:bg-red-600 text-red-300 px-1 rounded font-bold">-</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTeamQuickSelector() {
+            const container = document.getElementById('quick-team-selector');
+            if (!container) return;
+            container.innerHTML = teams.map(team => {
+                const isActive = team.id === activeTeamId;
+                return `
+                    <button onclick="selectActiveTeam(${team.id})" class="px-3 py-1.5 rounded-xl font-black text-xs border transition flex items-center gap-1.5 ${
+                        isActive 
+                        ? 'bg-amber-500 text-slate-950 border-yellow-300 shadow-lg scale-105 ring-2 ring-amber-400/50' 
+                        : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
+                    }">
+                        <i class="fa-solid ${isActive ? 'fa-circle-check text-slate-950' : 'fa-users text-slate-500'}"></i>
+                        ${team.name}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderLifelines() {
+            const activeTeam = getActiveTeam();
+            const label = document.getElementById('active-team-label');
+            if (label) label.innerText = activeTeam.name;
+
+            const container = document.getElementById('lifelines-container');
+            if (!container) return;
+
+            const ll = activeTeam.lifelines;
+
+            container.innerHTML = `
+                <button onclick="useLifeline('suporter')" ${ll.suporter ? 'disabled' : ''} class="px-2.5 py-1 rounded-xl text-xs font-bold border transition flex items-center gap-1 ${
+                    ll.suporter ? 'bg-slate-900 border-slate-800 text-slate-600 cursor-not-allowed' : 'bg-cyan-500/20 text-cyan-300 border-cyan-400/30 hover:bg-cyan-500/30'
+                }">
+                    <i class="fa-solid fa-users"></i> Suporter ${ll.suporter ? '(Terpakai)' : ''}
+                </button>
+                <button onclick="useLifeline('tukar')" ${ll.tukar ? 'disabled' : ''} class="px-2.5 py-1 rounded-xl text-xs font-bold border transition flex items-center gap-1 ${
+                    ll.tukar ? 'bg-slate-900 border-slate-800 text-slate-600 cursor-not-allowed' : 'bg-yellow-500/20 text-yellow-300 border-yellow-400/30 hover:bg-yellow-500/30'
+                }">
+                    <i class="fa-solid fa-arrows-rotate"></i> Tukar Soal ${ll.tukar ? '(Terpakai)' : ''}
+                </button>
+                <button onclick="useLifeline('lempar')" ${ll.lempar ? 'disabled' : ''} class="px-2.5 py-1 rounded-xl text-xs font-bold border transition flex items-center gap-1 ${
+                    ll.lempar ? 'bg-slate-900 border-slate-800 text-slate-600 cursor-not-allowed' : 'bg-purple-500/20 text-purple-300 border-purple-400/30 hover:bg-purple-500/30'
+                }">
+                    <i class="fa-solid fa-share font-bold"></i> Lempar Soal ${ll.lempar ? '(Terpakai)' : ''}
+                </button>
+            `;
+        }
+
+        function useLifeline(type) {
+            const activeTeam = getActiveTeam();
+            if (activeTeam.lifelines[type]) return;
+
+            activeTeam.lifelines[type] = true;
+            sfx.deal();
+
+            if (type === 'suporter') {
+                showFloatingScoreFX(`🙋 ${activeTeam.name}: BANTUAN SUPORTER AKTIF!`, 'text-cyan-300');
+            } else if (type === 'tukar') {
+                showFloatingScoreFX(`🔄 ${activeTeam.name}: TUKAR SOAL!`, 'text-yellow-300');
+                generateMainQuestion();
+            } else if (type === 'lempar') {
+                showFloatingScoreFX(`🎯 ${activeTeam.name}: LEMPAR SOAL KANAN-KIRI!`, 'text-purple-300');
+            }
+
+            renderLifelines();
+        }
+
+        function selectActiveTeam(id) {
+            activeTeamId = id;
+            renderScoreboard();
+            renderTeamQuickSelector();
+            renderLifelines();
+            sfx.tick();
+        }
+
+        function getActiveTeam() {
+            return teams.find(t => t.id === activeTeamId) || teams[0];
+        }
+
+        function updateScore(teamId, delta) {
+            const team = teams.find(t => t.id === teamId);
+            if (team) {
+                team.score = Math.max(0, team.score + delta);
+                renderScoreboard();
+                showFloatingScoreFX(delta >= 0 ? `+${delta} POIN (${team.name})` : `${delta} POIN (${team.name})`, delta >= 0 ? 'text-emerald-400' : 'text-red-400');
+                if (delta >= 0) sfx.fanfare();
+                else sfx.zonk();
+            }
+        }
+
+        function stealPointFromTop(stealerId, points) {
+            const stealer = teams.find(t => t.id === stealerId);
+            const sorted = [...teams].filter(t => t.id !== stealerId).sort((a, b) => b.score - a.score);
+            if (stealer && sorted.length > 0) {
+                const target = sorted[0];
+                const amount = Math.min(target.score, points);
+                target.score -= amount;
+                stealer.score += amount;
+                renderScoreboard();
+                showFloatingScoreFX(`${stealer.name} CURI ${amount} POIN DARI ${target.name}!`, 'text-cyan-400');
+                sfx.fanfare();
+            }
+        }
+
+        function showFloatingScoreFX(text, colorClass) {
+            const container = document.getElementById('score-anim-container');
+            if (!container) return;
+            const el = document.createElement('div');
+            el.className = `text-lg sm:text-2xl font-display font-black ${colorClass} bg-slate-950/90 px-6 py-3 rounded-2xl border border-slate-700 shadow-2xl animate-bounce text-center z-50`;
+            el.innerText = text;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 2500);
+        }
+
+        function openStandingsModal() {
+            const sorted = [...teams].sort((a, b) => b.score - a.score);
+            const container = document.getElementById('standings-list');
+            if (!container) return;
+            
+            const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣', '6️⃣'];
+            container.innerHTML = sorted.map((t, idx) => `
+                <div class="flex justify-between items-center bg-slate-950 p-3 rounded-2xl border ${idx === 0 ? 'border-amber-400 bg-amber-950/20' : 'border-slate-800'}">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl">${medals[idx]}</span>
+                        <span class="font-bold text-slate-100">${t.name}</span>
+                    </div>
+                    <span class="font-display font-black text-amber-400 text-lg">${t.score} Poin</span>
+                </div>
+            `).join('');
+
+            const modal = document.getElementById('modal-standings');
+            if (modal) modal.classList.remove('hidden');
+            sfx.fanfare();
+        }
+
+        function closeStandingsModal() {
+            const modal = document.getElementById('modal-standings');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        /* ================= RODA PUTAR TIM (WHEEL SPIN) ================= */
+        let isSpinning = false;
+        function openWheelModal() {
+            const modal = document.getElementById('modal-wheel');
+            if (modal) modal.classList.remove('hidden');
+            drawWheelCanvas(0);
+        }
+
+        function closeWheelModal() {
+            const modal = document.getElementById('modal-wheel');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function drawWheelCanvas(angleOffset) {
+            const canvas = document.getElementById('wheel-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const radius = width / 2;
+            const slice = (2 * Math.PI) / teams.length;
+            const colors = ['#f59e0b', '#06b6d4', '#10b981', '#a855f7', '#ec4899', '#3b82f6'];
+
+            ctx.clearRect(0, 0, width, height);
+
+            teams.forEach((t, i) => {
+                const startAngle = i * slice + angleOffset;
+                const endAngle = (i + 1) * slice + angleOffset;
+
+                ctx.beginPath();
+                ctx.moveTo(radius, radius);
+                ctx.arc(radius, radius, radius - 4, startAngle, endAngle);
+                ctx.closePath();
+
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#0f172a';
+                ctx.stroke();
+
+                // Draw Text
+                ctx.save();
+                ctx.translate(radius, radius);
+                ctx.rotate(startAngle + slice / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 14px Montserrat';
+                ctx.fillText(t.name, radius - 20, 5);
+                ctx.restore();
+            });
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+            const btn = document.getElementById('btn-spin');
+            if (btn) btn.disabled = true;
+
+            const totalSpinTime = 3000;
+            const startTime = performance.now();
+            const finalDegrees = Math.floor(Math.random() * 360) + 1440; // 4 full turns + random
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / totalSpinTime, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                const currentAngle = easeOut * (finalDegrees * Math.PI / 180);
+
+                drawWheelCanvas(currentAngle);
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                    if (Math.floor(currentAngle * 10) % 6 === 0) sfx.tick();
+                } else {
+                    isSpinning = false;
+                    if (btn) btn.disabled = false;
+
+                    const slice = (2 * Math.PI) / teams.length;
+                    const normalized = (2 * Math.PI - (currentAngle % (2 * Math.PI))) % (2 * Math.PI);
+                    const winnerIdx = Math.floor(normalized / slice) % teams.length;
+                    const winner = teams[winnerIdx];
+
+                    selectActiveTeam(winner.id);
+                    sfx.fanfare();
+                    showFloatingScoreFX(`🎯 TIM TERPILIH: ${winner.name}!`, 'text-amber-300');
+                    setTimeout(() => closeWheelModal(), 1200);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        /* ================= PODIUM JUARA (GRAND FINALE) ================= */
+        function openPodiumModal() {
+            const sorted = [...teams].sort((a, b) => b.score - a.score);
+            const container = document.getElementById('podium-container');
+            if (!container) return;
+
+            const first = sorted[0] || { name: 'Tim 1', score: 0 };
+            const second = sorted[1] || { name: 'Tim 2', score: 0 };
+            const third = sorted[2] || { name: 'Tim 3', score: 0 };
+
+            container.innerHTML = `
+                <!-- Juara 2 -->
+                <div class="flex-1 flex flex-col items-center">
+                    <span class="text-xs font-bold text-slate-300 mb-1">${second.name}</span>
+                    <span class="text-xs font-display font-black text-amber-400 mb-2">${second.score} pts</span>
+                    <div class="w-full bg-slate-800 border-2 border-slate-600 rounded-t-2xl flex flex-col items-center justify-center p-2 h-36">
+                        <span class="text-2xl">🥈</span>
+                        <span class="font-display font-black text-slate-300 text-sm mt-1">JUARA 2</span>
+                    </div>
+                </div>
+
+                <!-- Juara 1 -->
+                <div class="flex-1 flex flex-col items-center">
+                    <span class="text-sm font-black text-yellow-300 mb-1">${first.name}</span>
+                    <span class="text-sm font-display font-black text-amber-300 mb-2">${first.score} pts</span>
+                    <div class="w-full bg-gradient-to-t from-amber-600 to-yellow-500 border-2 border-yellow-300 rounded-t-2xl flex flex-col items-center justify-center p-2 h-48 shadow-2xl">
+                        <span class="text-4xl">🥇</span>
+                        <span class="font-display font-black text-slate-950 text-base mt-1">JUARA 1</span>
+                    </div>
+                </div>
+
+                <!-- Juara 3 -->
+                <div class="flex-1 flex flex-col items-center">
+                    <span class="text-xs font-bold text-slate-300 mb-1">${third.name}</span>
+                    <span class="text-xs font-display font-black text-amber-400 mb-2">${third.score} pts</span>
+                    <div class="w-full bg-amber-950/80 border-2 border-amber-800 rounded-t-2xl flex flex-col items-center justify-center p-2 h-28">
+                        <span class="text-xl">🥉</span>
+                        <span class="font-display font-black text-amber-400 text-xs mt-1">JUARA 3</span>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('modal-podium');
+            if (modal) modal.classList.remove('hidden');
+
+            sfx.fanfare();
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 120, spread: 80, origin: { y: 0.5 } });
+            }
+        }
+
+        function closePodiumModal() {
+            const modal = document.getElementById('modal-podium');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function resetAllScores() {
+            teams.forEach(t => t.score = 100);
+            renderScoreboard();
+            showFloatingScoreFX('🔄 POIN SEMUA TIM DI-RESET KE 100!', 'text-amber-300');
+        }
+
+        /* ================= MAIN UNIFIED GAME LOGIC (NON-REPEATING SHUFFLE) ================= */
+        function rollRandomModifier() {
+            const rand = Math.random();
+            const badge = document.getElementById('main-badge-modifier');
+            if (!badge) return;
+
+            if (rand < 0.55) {
+                currentModifier = 'NORMAL';
+                badge.className = "px-3.5 py-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded-full text-xs font-extrabold uppercase tracking-wider";
+                badge.innerHTML = '<i class="fa-solid fa-shield mr-1"></i> POIN NORMAL: 100';
+            } else if (rand < 0.75) {
+                currentModifier = 'DOUBLE';
+                badge.className = "px-3.5 py-1.5 bg-yellow-500/20 text-yellow-300 border border-yellow-400/30 rounded-full text-xs font-extrabold uppercase tracking-wider animate-pulse";
+                badge.innerHTML = '<i class="fa-solid fa-bolt mr-1"></i> ⚡ PENGGANDA 2X: +200 POIN!';
+                sfx.fanfare();
+            } else if (rand < 0.87) {
+                currentModifier = 'JACKPOT';
+                badge.className = "px-3.5 py-1.5 bg-amber-500/20 text-amber-300 border border-amber-400/30 rounded-full text-xs font-extrabold uppercase tracking-wider animate-bounce";
+                badge.innerHTML = '<i class="fa-solid fa-fire mr-1"></i> 🔥 SOAL EMAS: +300 POIN!';
+                sfx.fanfare();
+            } else if (rand < 0.95) {
+                currentModifier = 'STEAL';
+                badge.className = "px-3.5 py-1.5 bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 rounded-full text-xs font-extrabold uppercase tracking-wider animate-pulse";
+                badge.innerHTML = '<i class="fa-solid fa-mask mr-1"></i> 🎯 CURI POIN TIM LEADER!';
+                sfx.deal();
+            } else {
+                currentModifier = 'MYSTERY';
+                badge.className = "px-3.5 py-1.5 bg-purple-500/20 text-purple-300 border border-purple-400/30 rounded-full text-xs font-extrabold uppercase tracking-wider animate-bounce";
+                badge.innerHTML = '<i class="fa-solid fa-gift mr-1"></i> 🎁 EVENT SPESIAL: KOTAK MISTERI!';
+                setTimeout(() => triggerSpecialEvent(), 600);
+            }
+        }
+
+        function generateMainQuestion() {
+            clearInterval(timerInterval);
+            const ansBox = document.getElementById('main-answer-box');
+            if (ansBox) ansBox.classList.add('hidden');
+
+            const filterEl = document.getElementById('main-category-filter');
+            const catFilter = filterEl ? filterEl.value : 'ALL';
+            
+            // Filter berdasarkan kategori terlebih dahulu
+            let categoryPool = questionBank;
+            if (catFilter !== 'ALL') {
+                categoryPool = questionBank.filter(q => q.category === catFilter);
+            }
+
+            if (categoryPool.length === 0) {
+                document.getElementById('main-question-text').innerText = "Belum ada soal pada kategori ini.";
+                updateRemainingCounter();
+                return;
+            }
+
+            // Ambil hanya soal yang BELUM pernah muncul (tidak ada di usedQuestionIds)
+            const unusedQuestions = categoryPool.filter(q => !usedQuestionIds.has(q.id));
+
+            if (unusedQuestions.length === 0) {
+                document.getElementById('main-badge-category').innerText = catFilter === 'ALL' ? 'SEMUA SELESAI' : catFilter;
+                document.getElementById('main-question-text').innerHTML = `
+                    <span class="text-amber-400 block text-lg sm:text-2xl mb-2">🎉 SEMUA SOAL (${categoryPool.length} SOAL) TELAH KELUAR!</span>
+                    <span class="text-sm sm:text-base text-slate-300 font-normal">Klik tombol di bawah jika ingin mereset riwayat soal agar dapat diacak kembali dari awal.</span>
+                    <button onclick="resetUsedQuestions(true)" class="mt-4 px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black rounded-xl text-xs shadow-lg transition inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrows-rotate"></i> RESET & ACAK ULANG SEMUA SOAL
+                    </button>
+                `;
+                document.getElementById('main-answer-text').innerText = "-";
+                updateRemainingCounter();
+                sfx.fanfare();
+                return;
+            }
+
+            rollRandomModifier();
+
+            // Pilih 1 soal secara acak menggunakan Fisher-Yates / random index dari sisa soal yang belum terpakai
+            const randomIndex = Math.floor(Math.random() * unusedQuestions.length);
+            const selectedQuestion = unusedQuestions[randomIndex];
+            
+            // Tandai soal ini sebagai SUDAH TERPAKAI sehingga tidak akan muncul lagi
+            usedQuestionIds.add(selectedQuestion.id);
+            currentMainQuestion = selectedQuestion;
+
+            // Atur timer otomatis: 40 detik khusus Matematika, 20 detik untuk kategori lainnya
+            currentTimerDuration = selectedQuestion.category === 'Matematika' ? 40 : 20;
+            remainingTime = currentTimerDuration;
+
+            document.getElementById('main-badge-category').innerText = selectedQuestion.category;
+            document.getElementById('main-question-text').innerText = selectedQuestion.question;
+            document.getElementById('main-answer-text').innerText = selectedQuestion.answer;
+            
+            updateTimerDisplay(remainingTime);
+            const startBtn = document.getElementById('btn-start-timer');
+            if (startBtn) {
+                startBtn.innerHTML = `<i class="fa-solid fa-stopwatch mr-1.5"></i> MULAI TIMER (${currentTimerDuration}s)`;
+            }
+            
+            updateRemainingCounter();
+            renderQuestionList(); // Update status terpakai di Bank Soal jika sedang terbuka
+            sfx.deal();
+        }
+
+        function resetUsedQuestions(autoGenerate = false) {
+            usedQuestionIds.clear();
+            updateRemainingCounter();
+            renderQuestionList();
+            showFloatingScoreFX('✨ RIWAYAT SOAL DI-RESET! SIAP DIACAK ULANG!', 'text-cyan-300');
+            sfx.fanfare();
+            if (autoGenerate) {
+                generateMainQuestion();
+            }
+        }
+
+        function updateTimerDisplay(seconds) {
+            const timerEl = document.getElementById('main-timer');
+            if (!timerEl) return;
+            timerEl.innerText = seconds;
+
+            if (seconds <= 5 && seconds > 0) {
+                timerEl.className = "text-4xl sm:text-5xl font-display font-black text-red-500 bg-slate-950 px-8 py-2 rounded-2xl border-2 border-red-500/70 shadow-inner animate-pulse";
+            } else if (seconds === 0) {
+                timerEl.className = "text-4xl sm:text-5xl font-display font-black text-red-500 bg-red-950/50 px-8 py-2 rounded-2xl border-2 border-red-500 shadow-inner";
+            } else {
+                timerEl.className = "text-4xl sm:text-5xl font-display font-black text-amber-400 bg-slate-950 px-8 py-2 rounded-2xl border-2 border-amber-500/40 shadow-inner transition-colors";
+            }
+        }
+
+        function startMainTimer(customSeconds = null) {
+            clearInterval(timerInterval);
+            if (customSeconds !== null) {
+                remainingTime = customSeconds;
+            } else if (remainingTime <= 0) {
+                remainingTime = currentTimerDuration;
+            }
+
+            updateTimerDisplay(remainingTime);
+            sfx.tick();
+
+            timerInterval = setInterval(() => {
+                remainingTime--;
+                updateTimerDisplay(remainingTime);
+                sfx.tick();
+                if (remainingTime <= 0) {
+                    clearInterval(timerInterval);
+                    sfx.zonk();
+                    showFloatingScoreFX('⏰ WAKTU HABIS!', 'text-red-500');
+                }
+            }, 1000);
+        }
+
+        function addExtraTime(extraSeconds = 10) {
+            remainingTime += extraSeconds;
+            updateTimerDisplay(remainingTime);
+            sfx.deal();
+            showFloatingScoreFX(`⏱️ +${extraSeconds} DETIK TAMBAHAN!`, 'text-emerald-400');
+        }
+
+        function stopMainTimer() {
+            clearInterval(timerInterval);
+            sfx.tick();
+        }
+
+        function toggleMainAnswer() {
+            const box = document.getElementById('main-answer-box');
+            if (box) {
+                box.classList.toggle('hidden');
+                if (!box.classList.contains('hidden')) sfx.fanfare();
+            }
+        }
+
+        function processAnswerResult(isCorrect) {
+            clearInterval(timerInterval);
+            const activeTeam = getActiveTeam();
+
+            let gain = 100;
+            let penalty = -50;
+
+            if (currentModifier === 'DOUBLE') {
+                gain = 200;
+                penalty = -100;
+            } else if (currentModifier === 'JACKPOT') {
+                gain = 300;
+                penalty = -100;
+            }
+
+            if (isCorrect) {
+                if (currentModifier === 'STEAL') {
+                    stealPointFromTop(activeTeam.id, 100);
+                } else {
+                    updateScore(activeTeam.id, gain);
+                }
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+                }
+            } else {
+                updateScore(activeTeam.id, penalty);
+            }
+        }
+
+        /* ================= KOTAK MISTERI / EVENT SPESIAL ================= */
+        function triggerSpecialEvent() {
+            const modal = document.getElementById('modal-special-event');
+            const container = document.getElementById('mystery-boxes-container');
+            if (!modal || !container) return;
+
+            const shuffled = [...mysteryRewardsPool].sort(() => 0.5 - Math.random()).slice(0, 3);
+
+            container.innerHTML = shuffled.map((item, idx) => `
+                <div class="relative h-48 bg-slate-950 rounded-2xl border-2 border-purple-500/40 p-4 flex flex-col justify-between items-center group overflow-hidden">
+                    <div id="mystery-content-${idx}" class="absolute inset-0 bg-slate-950 p-4 flex flex-col items-center justify-center text-center">
+                        <i class="fa-solid ${item.icon} text-4xl ${item.color} mb-2"></i>
+                        <h4 class="font-black ${item.color} text-lg">${item.title}</h4>
+                        <p class="text-xs text-slate-200 mt-1 font-semibold">${item.desc}</p>
+                    </div>
+
+                    <div id="mystery-card-${idx}" class="curtain-container absolute inset-0 bg-gradient-to-b from-purple-700 via-indigo-800 to-slate-950 border-2 border-amber-400/60 rounded-2xl p-4 flex flex-col justify-between items-center cursor-pointer shadow-xl hover:border-yellow-300 transition" onclick="openMysteryBox(${idx})">
+                        <span class="text-amber-300 text-[10px] font-bold uppercase tracking-widest">KOTAK KEJUTAN</span>
+                        <div class="text-center">
+                            <i class="fa-solid fa-box-open text-4xl text-amber-300 mb-1"></i>
+                            <span class="font-display text-2xl font-black text-white block">KOTAK ${String.fromCharCode(65 + idx)}</span>
+                        </div>
+                        <button class="px-3 py-1 bg-amber-400 text-slate-950 font-black text-[10px] rounded-lg shadow">
+                            BUKA KOTAK
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            window._currentMysteryRewards = shuffled;
+            modal.classList.remove('hidden');
+            sfx.deal();
+        }
+
+        function openMysteryBox(idx) {
+            const card = document.getElementById(`mystery-card-${idx}`);
+            if (card) card.classList.add('open');
+            
+            sfx.curtainOpen();
+            setTimeout(() => {
+                sfx.fanfare();
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 80, spread: 70, origin: { y: 0.5 } });
+                }
+
+                const activeTeam = getActiveTeam();
+                if (window._currentMysteryRewards && window._currentMysteryRewards[idx]) {
+                    const reward = window._currentMysteryRewards[idx];
+                    reward.action(activeTeam);
+                }
+            }, 400);
+        }
+
+        function closeSpecialEventModal() {
+            const modal = document.getElementById('modal-special-event');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        /* ================= BANK SOAL & MODAL MANAGEMENT ================= */
+        function openBankModal() {
+            const modal = document.getElementById('modal-bank-soal');
+            if (modal) modal.classList.remove('hidden');
+            renderQuestionList();
+        }
+
+        function closeBankModal() {
+            const modal = document.getElementById('modal-bank-soal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function renderQuestionList() {
+            const totalEl = document.getElementById('total-q-count');
+            if (totalEl) totalEl.innerText = questionBank.length;
+
+            const usedEl = document.getElementById('used-q-count');
+            if (usedEl) usedEl.innerText = usedQuestionIds.size;
+
+            const container = document.getElementById('q-list-container');
+            if (!container) return;
+            
+            container.innerHTML = questionBank.map((q, index) => {
+                const isUsed = usedQuestionIds.has(q.id);
+                return `
+                    <div class="bg-slate-950 p-3 rounded-xl border ${isUsed ? 'border-slate-800/60 opacity-60' : 'border-slate-800'} flex justify-between items-center gap-3">
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-amber-400 border border-slate-700">#${index + 1} • ${q.category}</span>
+                                ${isUsed 
+                                    ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-red-950/70 text-red-400 border border-red-900/50">Sudah Keluar</span>' 
+                                    : '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-400 border border-emerald-900/50">Tersedia</span>'
+                                }
+                            </div>
+                            <p class="text-sm font-semibold text-slate-200 mt-1">${q.question}</p>
+                            <span class="text-xs text-emerald-400">Kunci: ${q.answer}</span>
+                        </div>
+                        <button onclick="deleteQuestion(${q.id})" class="text-slate-500 hover:text-red-400 text-sm p-2 shrink-0" title="Hapus Soal">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addNewQuestion() {
+            const catEl = document.getElementById('new-q-cat');
+            const textEl = document.getElementById('new-q-text');
+            const ansEl = document.getElementById('new-q-ans');
+
+            const cat = catEl ? catEl.value : 'Umum';
+            const text = textEl ? textEl.value.trim() : '';
+            const ans = ansEl ? ansEl.value.trim() : '';
+
+            if (!text || !ans) return;
+
+            questionBank.push({
+                id: Date.now(),
+                category: cat,
+                question: text,
+                answer: ans
+            });
+
+            if (textEl) textEl.value = '';
+            if (ansEl) ansEl.value = '';
+            updateRemainingCounter();
+            renderQuestionList();
+            sfx.deal();
+        }
+
+        function deleteQuestion(id) {
+            questionBank = questionBank.filter(q => q.id !== id);
+            usedQuestionIds.delete(id);
+            updateRemainingCounter();
+            renderQuestionList();
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
