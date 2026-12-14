@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -295,4 +294,1365 @@
                     <button type="button" onclick="processAnswerResult(true)" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl text-sm shadow-lg hover:scale-105 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-check text-lg"></i> BENAR
                     </button>
-                    <button type="button" onclick="processAnswerResult(false)" class="px-6 py-3 bg-red-600 hover:bg-red-500 text-white font-black rounded-xl text-sm shadow-lg hover:scale-105 transition flex items-center gap
+                    <button type="button" onclick="processAnswerResult(false)" class="px-6 py-3 bg-red-600 hover:bg-red-500 text-white font-black rounded-xl text-sm shadow-lg hover:scale-105 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-xmark text-lg"></i> SALAH
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800 p-3 text-center text-xs text-slate-500 z-10">
+        Super Deal Akademik • Class Meeting SMP • 30 Soal Adil Ronde 1 + 70 Soal Acak Ronde 2 & 3
+    </footer>
+
+    <!-- ================= MODAL KLASEMEN / STANDINGS ================= -->
+    <div id="modal-standings" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-amber-500/60 rounded-3xl p-6 sm:p-8 max-w-xl w-full shadow-2xl relative">
+            <div class="flex justify-between items-center mb-6 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-list-ol text-amber-400 text-2xl"></i>
+                    <h3 class="text-xl font-bold text-slate-100">Papan Klasemen Sementara</h3>
+                </div>
+                <button type="button" onclick="closeStandingsModal()" class="text-slate-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="standings-list" class="space-y-3 mb-6">
+                <!-- Dynamically populated rankings -->
+            </div>
+
+            <div class="text-center pt-2">
+                <button type="button" onclick="closeStandingsModal()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-sm">
+                    Tutup Papan Klasemen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL RODA PUTAR TIM (WHEEL SPIN) ================= -->
+    <div id="modal-wheel" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-purple-500/60 rounded-3xl p-6 max-w-md w-full shadow-2xl relative text-center flex flex-col items-center">
+            <div class="flex justify-between items-center w-full mb-4 pb-2 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-compass text-purple-400 text-xl"></i>
+                    <h3 class="text-lg font-bold text-slate-100">Roda Acak Tim Tampil</h3>
+                </div>
+                <button type="button" onclick="closeWheelModal()" class="text-slate-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Canvas Wheel -->
+            <div class="relative my-4">
+                <div class="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[20px] border-t-amber-400 absolute -top-4 left-1/2 -translate-x-1/2 z-20 drop-shadow-md"></div>
+                <canvas id="wheel-canvas" width="280" height="280" class="rounded-full shadow-2xl border-4 border-slate-800"></canvas>
+            </div>
+
+            <button type="button" onclick="spinWheel()" id="btn-spin" class="mt-4 px-8 py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-black rounded-xl text-base shadow-xl hover:scale-105 active:scale-95 transition">
+                <i class="fa-solid fa-rotate-right mr-1"></i> PUTAR RODA!
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MODAL PODIUM JUARA (GRAND FINALE) ================= -->
+    <div id="modal-podium" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-amber-500/70 rounded-3xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl text-center relative overflow-hidden">
+            <div class="flex justify-between items-center mb-6 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-trophy text-amber-400 text-2xl"></i>
+                    <h3 class="text-xl font-black text-amber-300 font-display">PODIUM JUARA CLASS MEETING</h3>
+                </div>
+                <button type="button" onclick="closePodiumModal()" class="text-slate-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Podium Graphic Steps -->
+            <div id="podium-container" class="flex justify-center items-end gap-2 sm:gap-4 my-8 h-64">
+                <!-- Dynamic Podium via JS -->
+            </div>
+
+            <button type="button" onclick="closePodiumModal()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-sm shadow-lg">
+                Tutup Panggung Podium
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MODAL BANK SOAL ================= -->
+    <div id="modal-bank-soal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-cyan-500/60 rounded-3xl p-6 sm:p-8 max-w-3xl w-full shadow-2xl relative max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-folder-open text-cyan-400 text-2xl"></i>
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-100">
+                        Bank Soal (<span id="total-q-count" class="text-cyan-400">100</span>)
+                    </h3>
+                </div>
+                <button type="button" onclick="closeBankModal()" class="text-slate-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Tab Filter Bank Soal -->
+            <div class="flex flex-wrap gap-2 mb-3">
+                <button type="button" onclick="setBankTab('ALL')" id="tab-bank-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950">Semua (100)</button>
+                <button type="button" onclick="setBankTab('ROUND1')" id="tab-bank-r1" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Ronde 1: Paket 6 Tim (30)</button>
+                <button type="button" onclick="setBankTab('ROUND23')" id="tab-bank-r23" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Ronde 2 & 3: Soal Acak (70)</button>
+            </div>
+
+            <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 mb-3 space-y-2.5">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Tambah Soal Baru ke Pool Ronde 2 & 3 (Acak)</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <select id="new-q-cat" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl p-2 outline-none">
+                        <option value="Umum">Umum</option>
+                        <option value="Sains">Sains</option>
+                        <option value="Islam">Islam</option>
+                        <option value="Matematika">Matematika</option>
+                    </select>
+                    <input id="new-q-text" type="text" placeholder="Pertanyaan..." class="sm:col-span-2 bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl p-2 outline-none">
+                </div>
+                <div class="flex gap-2">
+                    <input id="new-q-ans" type="text" placeholder="Jawaban Singkat..." class="flex-1 bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl p-2 outline-none">
+                    <button type="button" onclick="addNewQuestion()" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-xl transition">
+                        <i class="fa-solid fa-plus mr-1"></i> Tambah
+                    </button>
+                </div>
+            </div>
+
+            <div id="q-list-container" class="flex-1 overflow-y-auto space-y-2 pr-1 max-h-[280px]">
+                <!-- Populated via JS -->
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap justify-between items-center gap-2">
+                <div class="flex flex-wrap gap-3">
+                    <button type="button" onclick="resetUsedQuestions()" class="text-xs text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-arrows-rotate"></i> Reset Riwayat Soal Terpakai
+                    </button>
+                    <button type="button" onclick="resetAllScores()" class="text-xs text-red-400 hover:text-red-300 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-left"></i> Reset Poin Tim ke 100
+                    </button>
+                </div>
+                <button type="button" onclick="closeBankModal()" class="px-5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL SPECIAL EVENT / KOTAK MISTERI ================= -->
+    <div id="modal-special-event" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-purple-500/70 rounded-3xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl text-center relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 bg-purple-500/20 text-purple-300 border border-purple-400/40 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> EVENT SPESIAL CLASS MEETING
+            </div>
+
+            <h3 class="text-2xl sm:text-4xl font-black font-display text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-300 to-amber-300 mb-2">
+                KOTAK MISTERI SPESIAL!
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 mb-6">Pilih salah satu kotak kejutan untuk tim yang sedang bertanding!</p>
+
+            <div id="mystery-boxes-container" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <!-- Dynamic via JS -->
+            </div>
+
+            <div class="flex justify-center gap-3">
+                <button type="button" onclick="closeSpecialEventModal()" class="px-6 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl border border-slate-700">
+                    Tutup Event Spesial
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT GAME LOGIC -->
+    <script>
+        /* ================= AUDIO SYNTHESIZER (Web Audio API) ================= */
+        class SoundEffects {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+
+            init() {
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) this.ctx = new AudioCtx();
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') {
+                        this.ctx.resume().catch(() => {});
+                    }
+                } catch (e) {}
+            }
+
+            playTone(freq, type, duration, delay = 0) {
+                if (this.muted) return;
+                this.init();
+                setTimeout(() => {
+                    try {
+                        if (!this.ctx) return;
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = type;
+                        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                        gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + duration);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start();
+                        osc.stop(this.ctx.currentTime + duration);
+                    } catch(e){}
+                }, delay);
+            }
+
+            buzzer() {
+                if (this.muted) return;
+                this.init();
+                try {
+                    if (!this.ctx) return;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(140, this.ctx.currentTime);
+                    gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.6);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + 0.6);
+                } catch(e){}
+            }
+
+            fanfare() {
+                const notes = [261.63, 329.63, 392.00, 523.25];
+                notes.forEach((n, i) => this.playTone(n, 'triangle', 0.3, i * 120));
+            }
+
+            zonk() {
+                const notes = [300, 260, 220, 180];
+                notes.forEach((n, i) => this.playTone(n, 'sawtooth', 0.4, i * 180));
+            }
+
+            tick() {
+                this.playTone(800, 'sine', 0.05);
+            }
+
+            curtainOpen() {
+                this.playTone(400, 'sine', 0.2);
+                this.playTone(600, 'sine', 0.3, 150);
+            }
+
+            deal() {
+                this.playTone(523.25, 'sine', 0.15);
+                this.playTone(659.25, 'sine', 0.25, 100);
+            }
+        }
+
+        const sfx = new SoundEffects();
+
+        function toggleAudio() {
+            sfx.muted = !sfx.muted;
+            const btn = document.getElementById('btn-audio');
+            if (btn) {
+                btn.innerHTML = sfx.muted 
+                    ? '<i class="fa-solid fa-volume-xmark text-sm text-slate-500"></i>' 
+                    : '<i class="fa-solid fa-volume-high text-sm text-amber-400"></i>';
+            }
+        }
+
+        function triggerBuzzerSound() {
+            sfx.buzzer();
+            showFloatingScoreFX('🔔 BUZZER!', 'text-red-500');
+        }
+
+        function startShowIntro() {
+            const intro = document.getElementById('intro-screen');
+            if (intro) {
+                intro.classList.add('hidden');
+                intro.style.display = 'none';
+            }
+            try { sfx.fanfare(); } catch (e) {}
+        }
+
+        /* ================= GAME STATE & 100 SOAL TERSTRUKTUR ================= */
+        let teams = [
+            { id: 1, name: 'Tim 7A', score: 100, lifelines: { suporter: false, tukar: false, lempar: false } },
+            { id: 2, name: 'Tim 7B', score: 100, lifelines: { suporter: false, tukar: false, lempar: false } },
+            { id: 3, name: 'Tim 8A', score: 100, lifelines: { suporter: false, tukar: false, lempar: false } },
+            { id: 4, name: 'Tim 8B', score: 100, lifelines: { suporter: false, tukar: false, lempar: false } },
+            { id: 5, name: 'Tim 9A', score: 100, lifelines: { suporter: false, tukar: false, lempar: false } },
+            { id: 6, name: 'Tim 9B', score: 100, lifelines: { suporter: false, tukar: false, lempar: false } }
+        ];
+
+        let activeTeamId = 1;
+        let currentRoundMode = 'ROUND1'; // 'ROUND1' (Adil Terstruktur) atau 'ROUND23' (Acak Bebas)
+        let currentModifier = 'NORMAL';
+        let currentBankTab = 'ALL';
+
+        // Melacak soal ke-berapa (0..4) yang sedang dibuka pada Ronde 1 untuk tiap tim
+        let round1TeamSlotIndex = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+        // Melacak status selesai tiap soal Ronde 1: key = "teamId-slotIndex" -> 'CORRECT' | 'WRONG'
+        let round1CompletedSlots = {};
+
+        /* =========================================================================
+           30 SOAL KHUSUS RONDE 1 (ADIL RATA & BERURUTAN TANPA ACAK)
+           Setiap tim mendapat 5 soal dengan struktur tingkat kesulitan & mapel SAMA:
+           - Soal #1: Umum (Pengetahuan Nasional)
+           - Soal #2: Sains (IPA Dasar)
+           - Soal #3: Islam (PAI Dasar)
+           - Soal #4: Matematika (Berhitung Dasar)
+           - Soal #5: Umum (Wawasan Nusantara)
+           ========================================================================= */
+        const round1Questions = [
+            // --- PAKET TIM 7A (ID 101 - 105) ---
+            { id: 101, teamId: 1, qNum: 1, category: 'Umum', question: 'Siapakah tokoh pencipta lagu kebangsaan Indonesia Raya?', answer: 'W.R. Supratman' },
+            { id: 102, teamId: 1, qNum: 2, category: 'Sains', question: 'Proses pembuatan makanan pada tumbuhan hijau dengan bantuan cahaya matahari disebut?', answer: 'Fotosintesis' },
+            { id: 103, teamId: 1, qNum: 3, category: 'Islam', question: 'Malaikat yang bertugas menyampaikan wahyu dari Allah SWT kepada para nabi adalah?', answer: 'Malaikat Jibril' },
+            { id: 104, teamId: 1, qNum: 4, category: 'Matematika', question: 'Berapakah hasil dari (15 × 4) - 25?', answer: '35' },
+            { id: 105, teamId: 1, qNum: 5, category: 'Umum', question: 'Tari Saman yang terkenal dengan gerakan tepuk tangan cepat berasal dari provinsi?', answer: 'Aceh' },
+
+            // --- PAKET TIM 7B (ID 106 - 110) ---
+            { id: 106, teamId: 2, qNum: 1, category: 'Umum', question: 'Siapakah Wakil Presiden pertama Republik Indonesia?', answer: 'Drs. Mohammad Hatta' },
+            { id: 107, teamId: 2, qNum: 2, category: 'Sains', question: 'Zat hijau daun yang berperan penting dalam menangkap cahaya matahari adalah?', answer: 'Klorofil' },
+            { id: 108, teamId: 2, qNum: 3, category: 'Islam', question: 'Surah pertama yang terdapat dalam mushaf Al-Qur\'an adalah surah?', answer: 'Al-Fatihah' },
+            { id: 109, teamId: 2, qNum: 4, category: 'Matematika', question: 'Sebuah persegi memiliki panjang sisi 9 cm. Berapakah luas persegi tersebut?', answer: '81 cm²' },
+            { id: 110, teamId: 2, qNum: 5, category: 'Umum', question: 'Alat musik tradisional khas Jawa Barat yang terbuat dari bambu dan digoyangkan adalah?', answer: 'Angklung' },
+
+            // --- PAKET TIM 8A (ID 111 - 115) ---
+            { id: 111, teamId: 3, qNum: 1, category: 'Umum', question: 'Bapak Pendidikan Nasional Indonesia yang mendirikan Taman Siswa adalah?', answer: 'Ki Hajar Dewantara' },
+            { id: 112, teamId: 3, qNum: 2, category: 'Sains', question: 'Planet terdekat dari Matahari dalam sistem Tata Surya kita adalah?', answer: 'Merkurius' },
+            { id: 113, teamId: 3, qNum: 3, category: 'Islam', question: 'Kitab suci yang diturunkan Allah SWT kepada Nabi Daud AS adalah?', answer: 'Kitab Zabur' },
+            { id: 114, teamId: 3, qNum: 4, category: 'Matematika', question: 'Berapakah nilai dari akar pangkat dua dari 144 (√144)?', answer: '12' },
+            { id: 115, teamId: 3, qNum: 5, category: 'Umum', question: 'Danau vulkanik terbesar di Indonesia yang terletak di Sumatera Utara adalah?', answer: 'Danau Toba' },
+
+            // --- PAKET TIM 8B (ID 116 - 120) ---
+            { id: 116, teamId: 4, qNum: 1, category: 'Umum', question: 'Semboyan negara Indonesia yang tertulis pada pita cengkeraman Garuda Pancasila adalah?', answer: 'Bhinneka Tunggal Ika' },
+            { id: 117, teamId: 4, qNum: 2, category: 'Sains', question: 'Planet terbesar dalam sistem Tata Surya kita adalah?', answer: 'Jupiter' },
+            { id: 118, teamId: 4, qNum: 3, category: 'Islam', question: 'Malaikat yang bertugas menjaga pintu surga adalah?', answer: 'Malaikat Ridwan' },
+            { id: 119, teamId: 4, qNum: 4, category: 'Matematika', question: 'Berapakah 20% dari 500?', answer: '100' },
+            { id: 120, teamId: 4, qNum: 5, category: 'Umum', question: 'Candi Buddha terbesar di dunia yang terletak di Magelang, Jawa Tengah adalah?', answer: 'Candi Borobudur' },
+
+            // --- PAKET TIM 9A (ID 121 - 125) ---
+            { id: 121, teamId: 5, qNum: 1, category: 'Umum', question: 'Hari Kemerdekaan Republik Indonesia diperingati setiap tanggal?', answer: '17 Agustus' },
+            { id: 122, teamId: 5, qNum: 2, category: 'Sains', question: 'Organ tubuh manusia yang berfungsi memompa darah ke seluruh tubuh adalah?', answer: 'Jantung' },
+            { id: 123, teamId: 5, qNum: 3, category: 'Islam', question: 'Sahabat Nabi Muhammad SAW yang menjadi Khalifah pertama setelah wafatnya Rasulullah adalah?', answer: 'Abu Bakar Ash-Shiddiq' },
+            { id: 124, teamId: 5, qNum: 4, category: 'Matematika', question: 'Jika 3x + 5 = 20, berapakah nilai x?', answer: '5' },
+            { id: 125, teamId: 5, qNum: 5, category: 'Umum', question: 'Gunung tertinggi di Pulau Jawa adalah?', answer: 'Gunung Semeru' },
+
+            // --- PAKET TIM 9B (ID 126 - 130) ---
+            { id: 126, teamId: 6, qNum: 1, category: 'Umum', question: 'Hari Pahlawan Nasional di Indonesia diperingati setiap tanggal?', answer: '10 November' },
+            { id: 127, teamId: 6, qNum: 2, category: 'Sains', question: 'Bagian tumbuhan yang berfungsi menyerap air dan mineral dari dalam tanah adalah?', answer: 'Akar' },
+            { id: 128, teamId: 6, qNum: 3, category: 'Islam', question: 'Malaikat yang bertugas mencatat amal kebaikan manusia adalah?', answer: 'Malaikat Raqib' },
+            { id: 129, teamId: 6, qNum: 4, category: 'Matematika', question: 'Sebuah persegi panjang memiliki panjang 12 cm dan lebar 5 cm. Berapakah kelilingnya?', answer: '34 cm' },
+            { id: 130, teamId: 6, qNum: 5, category: 'Umum', question: 'Sungai terpanjang di Indonesia yang berada di Kalimantan Barat adalah?', answer: 'Sungai Kapuas' }
+        ];
+
+        /* =========================================================================
+           70 SOAL UNTUK RONDE 2 & RONDE 3 (ACAK BEBAS & REBUTAN)
+           Total keseluruhan soal = 30 (Ronde 1) + 70 (Ronde 2 & 3) = 100 SOAL!
+           ========================================================================= */
+        let randomQuestionBank = [
+            // --- UMUM (13 Soal) ---
+            { id: 1, category: 'Umum', question: 'Ibu kota negara Indonesia yang baru di Kalimantan Timur dinamakan?', answer: 'IKN Nusantara' },
+            { id: 2, category: 'Umum', question: 'Mata uang resmi negara Jepang adalah?', answer: 'Yen' },
+            { id: 3, category: 'Umum', question: 'Benua terbesar di dunia berdasarkan luas wilayahnya adalah benua?', answer: 'Benua Asia' },
+            { id: 4, category: 'Umum', question: 'Organisasi negara-negara di kawasan Asia Tenggara disebut?', answer: 'ASEAN' },
+            { id: 5, category: 'Umum', question: 'Negara di Asia Tenggara yang tidak pernah dijajah oleh bangsa Eropa adalah?', answer: 'Thailand' },
+            { id: 6, category: 'Umum', question: 'Samudra terluas di permukaan Bumi adalah?', answer: 'Samudra Pasifik' },
+            { id: 7, category: 'Umum', question: 'Peristiwa Sumpah Pemuda terjadi pada tanggal 28 Oktober tahun?', answer: '1928' },
+            { id: 8, category: 'Umum', question: 'Hewan purba endemik Indonesia yang hanya hidup di Pulau Komodo dan sekitarnya adalah?', answer: 'Komodo' },
+            { id: 9, category: 'Umum', question: 'Julukan "Negeri Tirai Bambu" diberikan untuk negara?', answer: 'Tiongkok (China)' },
+            { id: 10, category: 'Umum', question: 'Rumah adat Tongkonan berasal dari daerah?', answer: 'Toraja (Sulawesi Selatan)' },
+            { id: 11, category: 'Umum', question: 'Pulau terbesar di Indonesia (yang wilayahnya sepenuhnya milik Indonesia) adalah?', answer: 'Pulau Papua' },
+            { id: 12, category: 'Umum', question: 'Garis khayal yang membelah Bumi menjadi belahan utara dan selatan disebut garis?', answer: 'Garis Khatulistiwa (Ekuator)' },
+            { id: 13, category: 'Umum', question: 'Penemu telepon pertama kali adalah?', answer: 'Alexander Graham Bell' },
+
+            // --- SAINS (19 Soal) ---
+            { id: 14, category: 'Sains', question: 'Gas yang kita hirup saat bernapas untuk metabolisme tubuh adalah?', answer: 'Oksigen (O2)' },
+            { id: 15, category: 'Sains', question: 'Alat untuk mengukur suhu suatu benda atau ruangan dinamakan?', answer: 'Termometer' },
+            { id: 16, category: 'Sains', question: 'Satuan Internasional (SI) untuk besaran gaya adalah?', answer: 'Newton (N)' },
+            { id: 17, category: 'Sains', question: 'Bagian darah manusia yang berfungsi mengangkut oksigen ke seluruh tubuh adalah?', answer: 'Sel darah merah (Eritrosit)' },
+            { id: 18, category: 'Sains', question: 'Perubahan wujud benda dari gas menjadi cair disebut?', answer: 'Mengembun (Kondensasi)' },
+            { id: 19, category: 'Sains', question: 'Tulang terpanjang dan terkuat pada tubuh manusia adalah?', answer: 'Tulang paha (Femur)' },
+            { id: 20, category: 'Sains', question: 'Hubungan timbal balik antara dua makhluk hidup yang saling menguntungkan disebut simbiosis?', answer: 'Simbiosis Mutualisme' },
+            { id: 21, category: 'Sains', question: 'Rumus kimia untuk senyawa air murni adalah?', answer: 'H2O' },
+            { id: 22, category: 'Sains', question: 'Alat optik yang digunakan untuk melihat benda-benda yang sangat kecil (mikroskopis) adalah?', answer: 'Mikroskop' },
+            { id: 23, category: 'Sains', question: 'Proses keluarnya uap air dari permukaan daun tumbuhan disebut?', answer: 'Transpirasi' },
+            { id: 24, category: 'Sains', question: 'Vitamin yang banyak diproduksi kulit saat terkena sinar matahari pagi adalah?', answer: 'Vitamin D' },
+            { id: 25, category: 'Sains', question: 'Benda langit yang memiliki ekor bercahaya saat mendekati Matahari disebut?', answer: 'Komet' },
+            { id: 26, category: 'Sains', question: 'Peristiwa gerhana matahari terjadi ketika posisi Bulan berada di antara?', answer: 'Matahari dan Bumi' },
+            { id: 27, category: 'Sains', question: 'Hewan yang dapat hidup di dua alam, yaitu di darat dan di air, termasuk kelas?', answer: 'Amfibi' },
+            { id: 28, category: 'Sains', question: 'Lapisan atmosfer Bumi yang melindungi makhluk hidup dari radiasi sinar ultraviolet adalah?', answer: 'Lapisan Ozon' },
+            { id: 29, category: 'Sains', question: 'Bagian mata yang berfungsi mengatur banyak sedikitnya cahaya yang masuk adalah?', answer: 'Pupil (dibantu Iris)' },
+            { id: 30, category: 'Sains', question: 'Perpindahan panas tanpa memerlukan zat perantara (medium) disebut?', answer: 'Radiasi' },
+            { id: 31, category: 'Sains', question: 'Hewan pemakan tumbuhan saja digolongkan ke dalam kelompok?', answer: 'Herbivora' },
+            { id: 32, category: 'Sains', question: 'Satuan Internasional (SI) untuk kuat arus listrik adalah?', answer: 'Ampere (A)' },
+
+            // --- ISLAM (19 Soal) ---
+            { id: 33, category: 'Islam', question: 'Rukun Islam yang ke-3 adalah?', answer: 'Membayar Zakat' },
+            { id: 34, category: 'Islam', question: 'Nabi terakhir yang diutus oleh Allah SWT sebagai penutup para nabi (Khatamul Anbiya) adalah?', answer: 'Nabi Muhammad SAW' },
+            { id: 35, category: 'Islam', question: 'Peristiwa perjalanan malam Nabi Muhammad SAW dari Masjidil Haram ke Masjidil Aqsa dinamakan?', answer: 'Isra Miraj' },
+            { id: 36, category: 'Islam', question: 'Surah terpanjang dalam Al-Qur\'an yang terdiri dari 286 ayat adalah?', answer: 'Al-Baqarah' },
+            { id: 37, category: 'Islam', question: 'Shalat sunnah yang dikerjakan pada malam hari di bulan Ramadhan disebut?', answer: 'Shalat Tarawih' },
+            { id: 38, category: 'Islam', question: 'Nabi yang diberi mukjizat oleh Allah SWT dapat membelah Laut Merah dengan tongkatnya adalah?', answer: 'Nabi Musa AS' },
+            { id: 39, category: 'Islam', question: 'Bulan ke-9 dalam kalender Hijriah di mana umat Islam wajib berpuasa adalah?', answer: 'Bulan Ramadhan' },
+            { id: 40, category: 'Islam', question: 'Gelar "Al-Amin" yang diberikan kepada Nabi Muhammad SAW memiliki arti?', answer: 'Orang yang dapat dipercaya' },
+            { id: 41, category: 'Islam', question: 'Surah terpendek dalam Al-Qur\'an yang hanya terdiri dari 3 ayat adalah?', answer: 'Al-Kautsar' },
+            { id: 42, category: 'Islam', question: 'Shalat fardhu yang jumlah rakaatnya paling sedikit (2 rakaat) adalah?', answer: 'Shalat Subuh' },
+            { id: 43, category: 'Islam', question: 'Ibadah mengelilingi Ka\'bah sebanyak tujuh kali saat haji atau umrah disebut?', answer: 'Thawaf' },
+            { id: 44, category: 'Islam', question: 'Nabi yang diuji dengan penyakit kulit bertahun-tahun namun tetap sabar adalah?', answer: 'Nabi Ayyub AS' },
+            { id: 45, category: 'Islam', question: 'Hukum bacaan nun mati atau tanwin bertemu huruf Ba (ب) dalam ilmu tajwid disebut?', answer: 'Iqlab' },
+            { id: 46, category: 'Islam', question: 'Kota tempat Nabi Muhammad SAW hijrah dan dimakamkan adalah?', answer: 'Kota Madinah' },
+            { id: 47, category: 'Islam', question: 'Rukun Iman yang ke-5 adalah percaya kepada?', answer: 'Hari Akhir (Hari Kiamat)' },
+            { id: 48, category: 'Islam', question: 'Zakat yang wajib dikeluarkan setiap muslim menjelang Hari Raya Idul Fitri disebut?', answer: 'Zakat Fitrah' },
+            { id: 49, category: 'Islam', question: 'Asmaul Husna "Al-Khaliq" memiliki arti Allah Maha?', answer: 'Maha Pencipta' },
+            { id: 50, category: 'Islam', question: 'Nabi yang membangun kapal besar atas perintah Allah untuk menyelamatkan umatnya dari banjir bandang adalah?', answer: 'Nabi Nuh AS' },
+            { id: 51, category: 'Islam', question: 'Shalat sunnah dua rakaat yang dikerjakan ketika baru memasuki masjid sebelum duduk disebut?', answer: 'Shalat Tahiyatul Masjid' },
+
+            // --- MATEMATIKA (19 Soal) ---
+            { id: 52, category: 'Matematika', question: 'Sudut siku-siku memiliki besar sudut tepat sebesar berapa derajat?', answer: '90°' },
+            { id: 53, category: 'Matematika', question: 'Berapakah jumlah besar ketiga sudut dalam sebuah segitiga?', answer: '180°' },
+            { id: 54, category: 'Matematika', question: 'Berapakah hasil dari (-12) + 28 - (-4)?', answer: '20' },
+            { id: 55, category: 'Matematika', question: 'Berapakah nilai dari 2 pangkat 5 (2⁵)?', answer: '32' },
+            { id: 56, category: 'Matematika', question: 'Bilangan prima terkecil yang juga merupakan bilangan genap adalah?', answer: '2' },
+            { id: 57, category: 'Matematika', question: 'Sebuah kubus memiliki panjang rusuk 4 cm. Berapakah volume kubus tersebut?', answer: '64 cm³' },
+            { id: 58, category: 'Matematika', question: 'Berapakah KPK (Kelipatan Persekutuan Terkecil) dari 6 dan 8?', answer: '24' },
+            { id: 59, category: 'Matematika', question: 'Berapakah FPB (Faktor Persekutuan Terbesar) dari 18 dan 24?', answer: '6' },
+            { id: 60, category: 'Matematika', question: 'Jika harga sebuah buku Rp 40.000 mendapat diskon 25%, berapa rupiah besar potongannya?', answer: 'Rp 10.000' },
+            { id: 61, category: 'Matematika', question: 'Sebuah segitiga memiliki alas 10 cm dan tinggi 8 cm. Berapakah luasnya?', answer: '40 cm²' },
+            { id: 62, category: 'Matematika', question: 'Berapakah hasil dari 3/4 + 1/2 dalam bentuk pecahan desimal?', answer: '1,25' },
+            { id: 63, category: 'Matematika', question: 'Dalam teorema Pythagoras, jika sisi siku-siku segitiga adalah 3 cm dan 4 cm, berapa panjang sisi miringnya?', answer: '5 cm' },
+            { id: 64, category: 'Matematika', question: 'Berapakah nilai dari akar pangkat tiga dari 27 (∛27)?', answer: '3' },
+            { id: 65, category: 'Matematika', question: 'Jika sebuah mobil melaju dengan kecepatan 60 km/jam selama 2,5 jam, berapa km jarak yang ditempuh?', answer: '150 km' },
+            { id: 66, category: 'Matematika', question: 'Berapakah jumlah rusuk yang dimiliki oleh bangun ruang balok?', answer: '12 rusuk' },
+            { id: 67, category: 'Matematika', question: 'Berapakah hasil dari 150 : (-5) × 2?', answer: '-60' },
+            { id: 68, category: 'Matematika', question: 'Nilai tengah dari kumpulan data yang telah diurutkan dalam statistika disebut?', answer: 'Median' },
+            { id: 69, category: 'Matematika', question: 'Sebuah lingkaran memiliki jari-jari 7 cm (π = 22/7). Berapakah keliling lingkaran tersebut?', answer: '44 cm' },
+            { id: 70, category: 'Matematika', question: 'Berapakah hasil dari 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10?', answer: '55' }
+        ];
+
+        let usedRandomQuestionIds = new Set();
+        let currentMainQuestion = null;
+        let timerInterval = null;
+        let currentTimerDuration = 20;
+        let remainingTime = 20;
+
+        const mysteryRewardsPool = [
+            { title: 'SUPER BONUS!', desc: '+200 Poin Langsung', icon: 'fa-gift', color: 'text-amber-400', action: (team) => updateScore(team.id, 200) },
+            { title: 'DOUBLE POIN 2X', desc: 'Poin Tim Dikali 2!', icon: 'fa-bolt', color: 'text-yellow-300', action: (team) => { team.score *= 2; renderScoreboard(); showFloatingScoreFX(`${team.name} MULTIPLIER 2X!`, 'text-yellow-300'); } },
+            { title: 'CURI POIN!', desc: 'Curi 100 Poin dari Tim Teratas', icon: 'fa-mask', color: 'text-cyan-400', action: (team) => stealPointFromTop(team.id, 100) },
+            { title: 'TAWARAN DEAL HOST!', desc: '+150 Poin atau Snack Jumbo', icon: 'fa-handshake', color: 'text-pink-400', action: (team) => updateScore(team.id, 150) },
+            { title: 'ZONK KOTAK!', desc: 'Potong 50 Poin Tim', icon: 'fa-poop', color: 'text-amber-700', action: (team) => updateScore(team.id, -50) }
+        ];
+
+        /* ================= INIT & ROUND MODE SWITCHING ================= */
+        window.onload = function() {
+            renderScoreboard();
+            renderTeamQuickSelector();
+            renderLifelines();
+            setGameRound('ROUND1');
+            renderQuestionList();
+            drawWheelCanvas(0);
+        };
+
+        function setGameRound(mode) {
+            currentRoundMode = mode;
+            clearInterval(timerInterval);
+
+            const btnR1 = document.getElementById('btn-mode-round1');
+            const btnR23 = document.getElementById('btn-mode-round23');
+            const r1Bar = document.getElementById('round1-packet-bar');
+            const r23Filter = document.getElementById('round23-filter-box');
+            const primaryBtn = document.getElementById('btn-primary-question');
+
+            if (mode === 'ROUND1') {
+                if (btnR1) btnR1.className = "px-4 py-3 rounded-xl font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 shadow-lg border border-cyan-300";
+                if (btnR23) btnR23.className = "px-4 py-3 rounded-xl font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 bg-slate-950 text-slate-400 hover:text-white border border-slate-800";
+                if (r1Bar) r1Bar.classList.remove('hidden');
+                if (r23Filter) r23Filter.classList.add('hidden');
+                if (primaryBtn) {
+                    primaryBtn.className = "px-5 py-3 bg-gradient-to-r from-cyan-400 to-blue-400 hover:from-cyan-300 hover:to-blue-300 text-slate-950 font-black rounded-xl text-sm shadow-xl hover:scale-105 active:scale-95 transition";
+                    primaryBtn.innerHTML = '<i class="fa-solid fa-forward-step mr-1.5"></i> SOAL PAKET BERIKUTNYA';
+                }
+                renderTeamQuickSelector();
+                loadRound1Question(activeTeamId, round1TeamSlotIndex[activeTeamId]);
+            } else {
+                if (btnR23) btnR23.className = "px-4 py-3 rounded-xl font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-lg border border-yellow-200";
+                if (btnR1) btnR1.className = "px-4 py-3 rounded-xl font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 bg-slate-950 text-slate-400 hover:text-white border border-slate-800";
+                if (r1Bar) r1Bar.classList.add('hidden');
+                if (r23Filter) r23Filter.classList.remove('hidden');
+                if (primaryBtn) {
+                    primaryBtn.className = "px-5 py-3 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black rounded-xl text-sm shadow-xl hover:scale-105 active:scale-95 transition";
+                    primaryBtn.innerHTML = '<i class="fa-solid fa-dice mr-1.5"></i> ACAK SOAL BARU';
+                }
+                renderTeamQuickSelector();
+                generateMainQuestion();
+            }
+            sfx.tick();
+        }
+
+        function handlePrimaryQuestionBtn() {
+            if (currentRoundMode === 'ROUND1') {
+                const nextSlot = (round1TeamSlotIndex[activeTeamId] + 1) % 5;
+                loadRound1Question(activeTeamId, nextSlot);
+            } else {
+                generateMainQuestion();
+            }
+        }
+
+        /* ================= ROUND 1: STRUCTURED & FAIR PACKET SYSTEM ================= */
+        function getTeamRound1Questions(teamId) {
+            return round1Questions.filter(q => q.teamId === teamId).sort((a, b) => a.qNum - b.qNum);
+        }
+
+        function getTeamRound1DoneCount(teamId) {
+            let count = 0;
+            for (let i = 0; i < 5; i++) {
+                if (round1CompletedSlots[`${teamId}-${i}`]) count++;
+            }
+            return count;
+        }
+
+        function renderRound1SlotButtons() {
+            const team = getActiveTeam();
+            const titleEl = document.getElementById('r1-team-title');
+            if (titleEl) titleEl.innerText = team.name.toUpperCase();
+
+            const container = document.getElementById('round1-slot-buttons');
+            if (!container) return;
+
+            const teamQs = getTeamRound1Questions(team.id);
+            const activeSlot = round1TeamSlotIndex[team.id] || 0;
+
+            container.innerHTML = teamQs.map((q, idx) => {
+                const status = round1CompletedSlots[`${team.id}-${idx}`];
+                const isSelected = idx === activeSlot;
+                let btnStyle = 'bg-slate-950 text-slate-300 border-slate-700 hover:border-cyan-400';
+                let statusIcon = '';
+
+                if (status === 'CORRECT') {
+                    btnStyle = 'bg-emerald-950/80 text-emerald-300 border-emerald-500/60';
+                    statusIcon = '<i class="fa-solid fa-check text-emerald-400 ml-1"></i>';
+                } else if (status === 'WRONG') {
+                    btnStyle = 'bg-red-950/80 text-red-300 border-red-500/60';
+                    statusIcon = '<i class="fa-solid fa-xmark text-red-400 ml-1"></i>';
+                }
+
+                if (isSelected) {
+                    btnStyle += ' ring-2 ring-cyan-400 scale-105 font-black';
+                }
+
+                return `
+                    <button type="button" onclick="loadRound1Question(${team.id}, ${idx})" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition flex items-center ${btnStyle}">
+                        #${idx + 1} (${q.category}) ${statusIcon}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function loadRound1Question(teamId, slotIdx) {
+            clearInterval(timerInterval);
+            const ansBox = document.getElementById('main-answer-box');
+            if (ansBox) ansBox.classList.add('hidden');
+
+            round1TeamSlotIndex[teamId] = slotIdx;
+            const team = teams.find(t => t.id === teamId) || teams[0];
+            const teamQs = getTeamRound1Questions(teamId);
+            const selectedQ = teamQs[slotIdx];
+
+            renderRound1SlotButtons();
+
+            if (!selectedQ) return;
+
+            currentMainQuestion = selectedQ;
+            currentModifier = 'ROUND1_FAIR';
+
+            const badge = document.getElementById('main-badge-modifier');
+            if (badge) {
+                badge.className = "px-3.5 py-1.5 bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 rounded-full text-xs font-extrabold uppercase tracking-wider";
+                badge.innerHTML = '<i class="fa-solid fa-scale-balanced mr-1"></i> RONDE 1 ADIL: +100 POIN';
+            }
+
+            currentTimerDuration = selectedQ.category === 'Matematika' ? 40 : 20;
+            remainingTime = currentTimerDuration;
+
+            document.getElementById('main-badge-category').innerText = selectedQ.category;
+            document.getElementById('question-sub-label').innerText = `RONDE 1 (PAKET SETARA) • ${team.name.toUpperCase()} • SOAL KE-${slotIdx + 1} DARI 5`;
+            document.getElementById('main-question-text').innerText = selectedQ.question;
+            document.getElementById('main-answer-text').innerText = selectedQ.answer;
+
+            const remBadge = document.getElementById('remaining-questions-badge');
+            if (remBadge) {
+                const doneCount = getTeamRound1DoneCount(teamId);
+                remBadge.innerHTML = `<i class="fa-solid fa-list-check text-cyan-400 mr-1"></i> Selesai ${team.name}: ${doneCount}/5`;
+            }
+
+            updateTimerDisplay(remainingTime);
+            const startBtn = document.getElementById('btn-start-timer');
+            if (startBtn) {
+                startBtn.innerHTML = `<i class="fa-solid fa-stopwatch mr-1.5"></i> MULAI TIMER (${currentTimerDuration}s)`;
+            }
+
+            sfx.deal();
+        }
+
+        /* ================= ROUND 2 & 3: NON-REPEATING RANDOM SHUFFLE ================= */
+        function updateRemainingCounter() {
+            if (currentRoundMode === 'ROUND1') return;
+            const filterEl = document.getElementById('main-category-filter');
+            const catFilter = filterEl ? filterEl.value : 'ALL';
+            
+            const pool = catFilter === 'ALL' 
+                ? randomQuestionBank 
+                : randomQuestionBank.filter(q => q.category === catFilter);
+            
+            const unusedCount = pool.filter(q => !usedRandomQuestionIds.has(q.id)).length;
+            const badge = document.getElementById('remaining-questions-badge');
+            if (badge) {
+                badge.innerHTML = `<i class="fa-solid fa-layer-group text-amber-400 mr-1"></i> Sisa Soal Acak: ${unusedCount}/${pool.length}`;
+            }
+        }
+
+        function rollRandomModifier() {
+            const rand = Math.random();
+            const badge = document.getElementById('main-badge-modifier');
+            if (!badge) return;
+
+            if (rand < 0.55) {
+                currentModifier = 'NORMAL';
+                badge.className = "px-3.5 py-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded-full text-xs font-extrabold uppercase tracking-wider";
+                badge.innerHTML = '<i class="fa-solid fa-shield mr-1"></i> POIN NORMAL: 100';
+            } else if (rand < 0.75) {
+                currentModifier = 'DOUBLE';
+                badge.className = "px-3.5 py-1.5 bg-yellow-500/20 text-yellow-300 border border-yellow-400/30 rounded-full text-xs font-extrabold uppercase tracking-wider animate-pulse";
+                badge.innerHTML = '<i class="fa-solid fa-bolt mr-1"></i> ⚡ PENGGANDA 2X: +200 POIN!';
+                sfx.fanfare();
+            } else if (rand < 0.87) {
+                currentModifier = 'JACKPOT';
+                badge.className = "px-3.5 py-1.5 bg-amber-500/20 text-amber-300 border border-amber-400/30 rounded-full text-xs font-extrabold uppercase tracking-wider animate-bounce";
+                badge.innerHTML = '<i class="fa-solid fa-fire mr-1"></i> 🔥 SOAL EMAS: +300 POIN!';
+                sfx.fanfare();
+            } else if (rand < 0.95) {
+                currentModifier = 'STEAL';
+                badge.className = "px-3.5 py-1.5 bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 rounded-full text-xs font-extrabold uppercase tracking-wider animate-pulse";
+                badge.innerHTML = '<i class="fa-solid fa-mask mr-1"></i> 🎯 CURI POIN TIM LEADER!';
+                sfx.deal();
+            } else {
+                currentModifier = 'MYSTERY';
+                badge.className = "px-3.5 py-1.5 bg-purple-500/20 text-purple-300 border border-purple-400/30 rounded-full text-xs font-extrabold uppercase tracking-wider animate-bounce";
+                badge.innerHTML = '<i class="fa-solid fa-gift mr-1"></i> 🎁 EVENT SPESIAL: KOTAK MISTERI!';
+                setTimeout(() => triggerSpecialEvent(), 600);
+            }
+        }
+
+        function generateMainQuestion() {
+            clearInterval(timerInterval);
+            const ansBox = document.getElementById('main-answer-box');
+            if (ansBox) ansBox.classList.add('hidden');
+
+            const filterEl = document.getElementById('main-category-filter');
+            const catFilter = filterEl ? filterEl.value : 'ALL';
+            
+            let categoryPool = randomQuestionBank;
+            if (catFilter !== 'ALL') {
+                categoryPool = randomQuestionBank.filter(q => q.category === catFilter);
+            }
+
+            if (categoryPool.length === 0) {
+                document.getElementById('main-question-text').innerText = "Belum ada soal pada kategori ini.";
+                updateRemainingCounter();
+                return;
+            }
+
+            const unusedQuestions = categoryPool.filter(q => !usedRandomQuestionIds.has(q.id));
+
+            if (unusedQuestions.length === 0) {
+                document.getElementById('main-badge-category').innerText = catFilter === 'ALL' ? 'SEMUA SELESAI' : catFilter;
+                document.getElementById('question-sub-label').innerText = 'RONDE 2 & 3 • BANK SOAL ACAK HABIS';
+                document.getElementById('main-question-text').innerHTML = `
+                    <span class="text-amber-400 block text-lg sm:text-2xl mb-2">🎉 SEMUA ${categoryPool.length} SOAL ACAK TELAH KELUAR!</span>
+                    <span class="text-sm sm:text-base text-slate-300 font-normal">Klik tombol di bawah jika ingin mereset riwayat soal acak agar dapat digunakan kembali.</span>
+                    <button type="button" onclick="resetUsedQuestions(true)" class="mt-4 px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black rounded-xl text-xs shadow-lg transition inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrows-rotate"></i> RESET & ACAK ULANG SOAL RONDE 2 & 3
+                    </button>
+                `;
+                document.getElementById('main-answer-text').innerText = "-";
+                updateRemainingCounter();
+                sfx.fanfare();
+                return;
+            }
+
+            rollRandomModifier();
+
+            const randomIndex = Math.floor(Math.random() * unusedQuestions.length);
+            const selectedQuestion = unusedQuestions[randomIndex];
+            
+            usedRandomQuestionIds.add(selectedQuestion.id);
+            currentMainQuestion = selectedQuestion;
+
+            currentTimerDuration = selectedQuestion.category === 'Matematika' ? 40 : 20;
+            remainingTime = currentTimerDuration;
+
+            document.getElementById('main-badge-category').innerText = selectedQuestion.category;
+            document.getElementById('question-sub-label').innerText = `RONDE 2 & 3 (ACAK BEBAS) • KATEGORI ${selectedQuestion.category.toUpperCase()}`;
+            document.getElementById('main-question-text').innerText = selectedQuestion.question;
+            document.getElementById('main-answer-text').innerText = selectedQuestion.answer;
+            
+            updateTimerDisplay(remainingTime);
+            const startBtn = document.getElementById('btn-start-timer');
+            if (startBtn) {
+                startBtn.innerHTML = `<i class="fa-solid fa-stopwatch mr-1.5"></i> MULAI TIMER (${currentTimerDuration}s)`;
+            }
+            
+            updateRemainingCounter();
+            renderQuestionList();
+            sfx.deal();
+        }
+
+        function resetUsedQuestions(autoGenerate = false) {
+            usedRandomQuestionIds.clear();
+            round1CompletedSlots = {};
+            round1TeamSlotIndex = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+            updateRemainingCounter();
+            renderTeamQuickSelector();
+            renderQuestionList();
+            if (currentRoundMode === 'ROUND1') {
+                loadRound1Question(activeTeamId, 0);
+            }
+            showFloatingScoreFX('✨ RIWAYAT SOAL RONDE 1, 2 & 3 DI-RESET!', 'text-cyan-300');
+            sfx.fanfare();
+            if (autoGenerate && currentRoundMode === 'ROUND23') {
+                generateMainQuestion();
+            }
+        }
+
+        /* ================= SCOREBOARD, TEAMS & LIFELINES ================= */
+        function renderScoreboard() {
+            const container = document.getElementById('scoreboard');
+            if (!container) return;
+            container.innerHTML = teams.map(team => `
+                <div class="flex items-center gap-1 ${team.id === activeTeamId ? 'bg-amber-500/20 border-amber-400' : 'bg-slate-900/90 border-slate-700'} px-2 py-0.5 rounded-xl border text-xs shrink-0 transition">
+                    <span class="font-bold text-slate-300">${team.name}:</span>
+                    <span class="font-display font-black text-amber-400">${team.score}</span>
+                    <div class="flex gap-0.5 ml-1">
+                        <button type="button" onclick="updateScore(${team.id}, 50)" class="bg-emerald-950 hover:bg-emerald-600 text-emerald-300 px-1 rounded font-bold">+</button>
+                        <button type="button" onclick="updateScore(${team.id}, -50)" class="bg-red-950 hover:bg-red-600 text-red-300 px-1 rounded font-bold">-</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTeamQuickSelector() {
+            const container = document.getElementById('quick-team-selector');
+            if (!container) return;
+            container.innerHTML = teams.map(team => {
+                const isActive = team.id === activeTeamId;
+                const doneCount = getTeamRound1DoneCount(team.id);
+                const r1Badge = currentRoundMode === 'ROUND1' 
+                    ? `<span class="ml-1 px-1.5 py-0.2 rounded text-[10px] ${isActive ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-800 text-cyan-400'}">${doneCount}/5</span>` 
+                    : '';
+
+                return `
+                    <button type="button" onclick="selectActiveTeam(${team.id})" class="px-3 py-1.5 rounded-xl font-black text-xs border transition flex items-center gap-1.5 ${
+                        isActive 
+                        ? 'bg-amber-500 text-slate-950 border-yellow-300 shadow-lg scale-105 ring-2 ring-amber-400/50' 
+                        : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
+                    }">
+                        <i class="fa-solid ${isActive ? 'fa-circle-check text-slate-950' : 'fa-users text-slate-500'}"></i>
+                        ${team.name}${r1Badge}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderLifelines() {
+            const activeTeam = getActiveTeam();
+            const label = document.getElementById('active-team-label');
+            if (label) label.innerText = activeTeam.name;
+
+            const container = document.getElementById('lifelines-container');
+            if (!container) return;
+
+            const ll = activeTeam.lifelines;
+
+            container.innerHTML = `
+                <button type="button" onclick="useLifeline('suporter')" ${ll.suporter ? 'disabled' : ''} class="px-2.5 py-1 rounded-xl text-xs font-bold border transition flex items-center gap-1 ${
+                    ll.suporter ? 'bg-slate-900 border-slate-800 text-slate-600 cursor-not-allowed' : 'bg-cyan-500/20 text-cyan-300 border-cyan-400/30 hover:bg-cyan-500/30'
+                }">
+                    <i class="fa-solid fa-users"></i> Suporter ${ll.suporter ? '(Terpakai)' : ''}
+                </button>
+                <button type="button" onclick="useLifeline('tukar')" ${ll.tukar ? 'disabled' : ''} class="px-2.5 py-1 rounded-xl text-xs font-bold border transition flex items-center gap-1 ${
+                    ll.tukar ? 'bg-slate-900 border-slate-800 text-slate-600 cursor-not-allowed' : 'bg-yellow-500/20 text-yellow-300 border-yellow-400/30 hover:bg-yellow-500/30'
+                }">
+                    <i class="fa-solid fa-arrows-rotate"></i> Tukar Soal ${ll.tukar ? '(Terpakai)' : ''}
+                </button>
+                <button type="button" onclick="useLifeline('lempar')" ${ll.lempar ? 'disabled' : ''} class="px-2.5 py-1 rounded-xl text-xs font-bold border transition flex items-center gap-1 ${
+                    ll.lempar ? 'bg-slate-900 border-slate-800 text-slate-600 cursor-not-allowed' : 'bg-purple-500/20 text-purple-300 border-purple-400/30 hover:bg-purple-500/30'
+                }">
+                    <i class="fa-solid fa-share font-bold"></i> Lempar Soal ${ll.lempar ? '(Terpakai)' : ''}
+                </button>
+            `;
+        }
+
+        function useLifeline(type) {
+            const activeTeam = getActiveTeam();
+            if (activeTeam.lifelines[type]) return;
+
+            activeTeam.lifelines[type] = true;
+            sfx.deal();
+
+            if (type === 'suporter') {
+                showFloatingScoreFX(`🙋 ${activeTeam.name}: BANTUAN SUPORTER AKTIF!`, 'text-cyan-300');
+            } else if (type === 'tukar') {
+                showFloatingScoreFX(`🔄 ${activeTeam.name}: TUKAR SOAL!`, 'text-yellow-300');
+                if (currentRoundMode === 'ROUND23') {
+                    generateMainQuestion();
+                } else {
+                    handlePrimaryQuestionBtn();
+                }
+            } else if (type === 'lempar') {
+                showFloatingScoreFX(`🎯 ${activeTeam.name}: LEMPAR SOAL KANAN-KIRI!`, 'text-purple-300');
+            }
+
+            renderLifelines();
+        }
+
+        function selectActiveTeam(id) {
+            activeTeamId = id;
+            renderScoreboard();
+            renderTeamQuickSelector();
+            renderLifelines();
+            if (currentRoundMode === 'ROUND1') {
+                loadRound1Question(id, round1TeamSlotIndex[id] || 0);
+            } else {
+                sfx.tick();
+            }
+        }
+
+        function getActiveTeam() {
+            return teams.find(t => t.id === activeTeamId) || teams[0];
+        }
+
+        function updateScore(teamId, delta) {
+            const team = teams.find(t => t.id === teamId);
+            if (team) {
+                team.score = Math.max(0, team.score + delta);
+                renderScoreboard();
+                showFloatingScoreFX(delta >= 0 ? `+${delta} POIN (${team.name})` : `${delta} POIN (${team.name})`, delta >= 0 ? 'text-emerald-400' : 'text-red-400');
+                if (delta >= 0) sfx.fanfare();
+                else sfx.zonk();
+            }
+        }
+
+        function stealPointFromTop(stealerId, points) {
+            const stealer = teams.find(t => t.id === stealerId);
+            const sorted = [...teams].filter(t => t.id !== stealerId).sort((a, b) => b.score - a.score);
+            if (stealer && sorted.length > 0) {
+                const target = sorted[0];
+                const amount = Math.min(target.score, points);
+                target.score -= amount;
+                stealer.score += amount;
+                renderScoreboard();
+                showFloatingScoreFX(`${stealer.name} CURI ${amount} POIN DARI ${target.name}!`, 'text-cyan-400');
+                sfx.fanfare();
+            }
+        }
+
+        function showFloatingScoreFX(text, colorClass) {
+            const container = document.getElementById('score-anim-container');
+            if (!container) return;
+            const el = document.createElement('div');
+            el.className = `text-lg sm:text-2xl font-display font-black ${colorClass} bg-slate-950/90 px-6 py-3 rounded-2xl border border-slate-700 shadow-2xl animate-bounce text-center z-50`;
+            el.innerText = text;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 2500);
+        }
+
+        /* ================= TIMER & ANSWER SCORING ================= */
+        function updateTimerDisplay(seconds) {
+            const timerEl = document.getElementById('main-timer');
+            if (!timerEl) return;
+            timerEl.innerText = seconds;
+
+            if (seconds <= 5 && seconds > 0) {
+                timerEl.className = "text-4xl sm:text-5xl font-display font-black text-red-500 bg-slate-950 px-8 py-2 rounded-2xl border-2 border-red-500/70 shadow-inner animate-pulse";
+            } else if (seconds === 0) {
+                timerEl.className = "text-4xl sm:text-5xl font-display font-black text-red-500 bg-red-950/50 px-8 py-2 rounded-2xl border-2 border-red-500 shadow-inner";
+            } else {
+                timerEl.className = "text-4xl sm:text-5xl font-display font-black text-amber-400 bg-slate-950 px-8 py-2 rounded-2xl border-2 border-amber-500/40 shadow-inner transition-colors";
+            }
+        }
+
+        function startMainTimer(customSeconds = null) {
+            clearInterval(timerInterval);
+            if (customSeconds !== null) {
+                remainingTime = customSeconds;
+            } else if (remainingTime <= 0) {
+                remainingTime = currentTimerDuration;
+            }
+
+            updateTimerDisplay(remainingTime);
+            sfx.tick();
+
+            timerInterval = setInterval(() => {
+                remainingTime--;
+                updateTimerDisplay(remainingTime);
+                sfx.tick();
+                if (remainingTime <= 0) {
+                    clearInterval(timerInterval);
+                    sfx.zonk();
+                    showFloatingScoreFX('⏰ WAKTU HABIS!', 'text-red-500');
+                }
+            }, 1000);
+        }
+
+        function addExtraTime(extraSeconds = 10) {
+            remainingTime += extraSeconds;
+            updateTimerDisplay(remainingTime);
+            sfx.deal();
+            showFloatingScoreFX(`⏱️ +${extraSeconds} DETIK TAMBAHAN!`, 'text-emerald-400');
+        }
+
+        function stopMainTimer() {
+            clearInterval(timerInterval);
+            sfx.tick();
+        }
+
+        function toggleMainAnswer() {
+            const box = document.getElementById('main-answer-box');
+            if (box) {
+                box.classList.toggle('hidden');
+                if (!box.classList.contains('hidden')) sfx.fanfare();
+            }
+        }
+
+        function processAnswerResult(isCorrect) {
+            clearInterval(timerInterval);
+            const activeTeam = getActiveTeam();
+
+            if (currentRoundMode === 'ROUND1') {
+                const slotIdx = round1TeamSlotIndex[activeTeam.id] || 0;
+                round1CompletedSlots[`${activeTeam.id}-${slotIdx}`] = isCorrect ? 'CORRECT' : 'WRONG';
+                renderTeamQuickSelector();
+                renderRound1SlotButtons();
+                renderQuestionList();
+
+                if (isCorrect) {
+                    updateScore(activeTeam.id, 100);
+                    if (typeof confetti === 'function') {
+                        confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+                    }
+                } else {
+                    updateScore(activeTeam.id, -50);
+                }
+
+                // Otomatis lanjut ke soal paket berikutnya jika belum soal ke-5
+                if (slotIdx < 4) {
+                    setTimeout(() => {
+                        if (currentRoundMode === 'ROUND1' && activeTeamId === activeTeam.id) {
+                            loadRound1Question(activeTeam.id, slotIdx + 1);
+                        }
+                    }, 1200);
+                } else {
+                    const remBadge = document.getElementById('remaining-questions-badge');
+                    if (remBadge) {
+                        remBadge.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> Paket ${activeTeam.name} Selesai (5/5)`;
+                    }
+                }
+                return;
+            }
+
+            // Logika Ronde 2 & 3 (Acak dengan Modifier)
+            let gain = 100;
+            let penalty = -50;
+
+            if (currentModifier === 'DOUBLE') {
+                gain = 200;
+                penalty = -100;
+            } else if (currentModifier === 'JACKPOT') {
+                gain = 300;
+                penalty = -100;
+            }
+
+            if (isCorrect) {
+                if (currentModifier === 'STEAL') {
+                    stealPointFromTop(activeTeam.id, 100);
+                } else {
+                    updateScore(activeTeam.id, gain);
+                }
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+                }
+            } else {
+                updateScore(activeTeam.id, penalty);
+            }
+        }
+
+        /* ================= MODALS: STANDINGS, WHEEL, PODIUM, MYSTERY, BANK ================= */
+        function openStandingsModal() {
+            const sorted = [...teams].sort((a, b) => b.score - a.score);
+            const container = document.getElementById('standings-list');
+            if (!container) return;
+            
+            const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣', '6️⃣'];
+            container.innerHTML = sorted.map((t, idx) => `
+                <div class="flex justify-between items-center bg-slate-950 p-3 rounded-2xl border ${idx === 0 ? 'border-amber-400 bg-amber-950/20' : 'border-slate-800'}">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl">${medals[idx]}</span>
+                        <span class="font-bold text-slate-100">${t.name}</span>
+                    </div>
+                    <span class="font-display font-black text-amber-400 text-lg">${t.score} Poin</span>
+                </div>
+            `).join('');
+
+            const modal = document.getElementById('modal-standings');
+            if (modal) modal.classList.remove('hidden');
+            sfx.fanfare();
+        }
+
+        function closeStandingsModal() {
+            const modal = document.getElementById('modal-standings');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        let isSpinning = false;
+        function openWheelModal() {
+            const modal = document.getElementById('modal-wheel');
+            if (modal) modal.classList.remove('hidden');
+            drawWheelCanvas(0);
+        }
+
+        function closeWheelModal() {
+            const modal = document.getElementById('modal-wheel');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function drawWheelCanvas(angleOffset) {
+            const canvas = document.getElementById('wheel-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const radius = width / 2;
+            const slice = (2 * Math.PI) / teams.length;
+            const colors = ['#f59e0b', '#06b6d4', '#10b981', '#a855f7', '#ec4899', '#3b82f6'];
+
+            ctx.clearRect(0, 0, width, height);
+
+            teams.forEach((t, i) => {
+                const startAngle = i * slice + angleOffset;
+                const endAngle = (i + 1) * slice + angleOffset;
+
+                ctx.beginPath();
+                ctx.moveTo(radius, radius);
+                ctx.arc(radius, radius, radius - 4, startAngle, endAngle);
+                ctx.closePath();
+
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#0f172a';
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(radius, radius);
+                ctx.rotate(startAngle + slice / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 14px Montserrat';
+                ctx.fillText(t.name, radius - 20, 5);
+                ctx.restore();
+            });
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+            const btn = document.getElementById('btn-spin');
+            if (btn) btn.disabled = true;
+
+            const totalSpinTime = 3000;
+            const startTime = performance.now();
+            const finalDegrees = Math.floor(Math.random() * 360) + 1440;
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / totalSpinTime, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                const currentAngle = easeOut * (finalDegrees * Math.PI / 180);
+
+                drawWheelCanvas(currentAngle);
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                    if (Math.floor(currentAngle * 10) % 6 === 0) sfx.tick();
+                } else {
+                    isSpinning = false;
+                    if (btn) btn.disabled = false;
+
+                    const slice = (2 * Math.PI) / teams.length;
+                    const normalized = (2 * Math.PI - (currentAngle % (2 * Math.PI))) % (2 * Math.PI);
+                    const winnerIdx = Math.floor(normalized / slice) % teams.length;
+                    const winner = teams[winnerIdx];
+
+                    selectActiveTeam(winner.id);
+                    sfx.fanfare();
+                    showFloatingScoreFX(`🎯 TIM TERPILIH: ${winner.name}!`, 'text-amber-300');
+                    setTimeout(() => closeWheelModal(), 1200);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        function openPodiumModal() {
+            const sorted = [...teams].sort((a, b) => b.score - a.score);
+            const container = document.getElementById('podium-container');
+            if (!container) return;
+
+            const first = sorted[0] || { name: 'Tim 1', score: 0 };
+            const second = sorted[1] || { name: 'Tim 2', score: 0 };
+            const third = sorted[2] || { name: 'Tim 3', score: 0 };
+
+            container.innerHTML = `
+                <div class="flex-1 flex flex-col items-center">
+                    <span class="text-xs font-bold text-slate-300 mb-1">${second.name}</span>
+                    <span class="text-xs font-display font-black text-amber-400 mb-2">${second.score} pts</span>
+                    <div class="w-full bg-slate-800 border-2 border-slate-600 rounded-t-2xl flex flex-col items-center justify-center p-2 h-36">
+                        <span class="text-2xl">🥈</span>
+                        <span class="font-display font-black text-slate-300 text-sm mt-1">JUARA 2</span>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col items-center">
+                    <span class="text-sm font-black text-yellow-300 mb-1">${first.name}</span>
+                    <span class="text-sm font-display font-black text-amber-300 mb-2">${first.score} pts</span>
+                    <div class="w-full bg-gradient-to-t from-amber-600 to-yellow-500 border-2 border-yellow-300 rounded-t-2xl flex flex-col items-center justify-center p-2 h-48 shadow-2xl">
+                        <span class="text-4xl">🥇</span>
+                        <span class="font-display font-black text-slate-950 text-base mt-1">JUARA 1</span>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col items-center">
+                    <span class="text-xs font-bold text-slate-300 mb-1">${third.name}</span>
+                    <span class="text-xs font-display font-black text-amber-400 mb-2">${third.score} pts</span>
+                    <div class="w-full bg-amber-950/80 border-2 border-amber-800 rounded-t-2xl flex flex-col items-center justify-center p-2 h-28">
+                        <span class="text-xl">🥉</span>
+                        <span class="font-display font-black text-amber-400 text-xs mt-1">JUARA 3</span>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('modal-podium');
+            if (modal) modal.classList.remove('hidden');
+
+            sfx.fanfare();
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 120, spread: 80, origin: { y: 0.5 } });
+            }
+        }
+
+        function closePodiumModal() {
+            const modal = document.getElementById('modal-podium');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function resetAllScores() {
+            teams.forEach(t => t.score = 100);
+            renderScoreboard();
+            showFloatingScoreFX('🔄 POIN SEMUA TIM DI-RESET KE 100!', 'text-amber-300');
+        }
+
+        function triggerSpecialEvent() {
+            const modal = document.getElementById('modal-special-event');
+            const container = document.getElementById('mystery-boxes-container');
+            if (!modal || !container) return;
+
+            const shuffled = [...mysteryRewardsPool].sort(() => 0.5 - Math.random()).slice(0, 3);
+
+            container.innerHTML = shuffled.map((item, idx) => `
+                <div class="relative h-48 bg-slate-950 rounded-2xl border-2 border-purple-500/40 p-4 flex flex-col justify-between items-center group overflow-hidden">
+                    <div id="mystery-content-${idx}" class="absolute inset-0 bg-slate-950 p-4 flex flex-col items-center justify-center text-center">
+                        <i class="fa-solid ${item.icon} text-4xl ${item.color} mb-2"></i>
+                        <h4 class="font-black ${item.color} text-lg">${item.title}</h4>
+                        <p class="text-xs text-slate-200 mt-1 font-semibold">${item.desc}</p>
+                    </div>
+
+                    <div id="mystery-card-${idx}" class="curtain-container absolute inset-0 bg-gradient-to-b from-purple-700 via-indigo-800 to-slate-950 border-2 border-amber-400/60 rounded-2xl p-4 flex flex-col justify-between items-center cursor-pointer shadow-xl hover:border-yellow-300 transition" onclick="openMysteryBox(${idx})">
+                        <span class="text-amber-300 text-[10px] font-bold uppercase tracking-widest">KOTAK KEJUTAN</span>
+                        <div class="text-center">
+                            <i class="fa-solid fa-box-open text-4xl text-amber-300 mb-1"></i>
+                            <span class="font-display text-2xl font-black text-white block">KOTAK ${String.fromCharCode(65 + idx)}</span>
+                        </div>
+                        <button type="button" class="px-3 py-1 bg-amber-400 text-slate-950 font-black text-[10px] rounded-lg shadow">
+                            BUKA KOTAK
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            window._currentMysteryRewards = shuffled;
+            modal.classList.remove('hidden');
+            sfx.deal();
+        }
+
+        function openMysteryBox(idx) {
+            const card = document.getElementById(`mystery-card-${idx}`);
+            if (card) card.classList.add('open');
+            
+            sfx.curtainOpen();
+            setTimeout(() => {
+                sfx.fanfare();
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 80, spread: 70, origin: { y: 0.5 } });
+                }
+
+                const activeTeam = getActiveTeam();
+                if (window._currentMysteryRewards && window._currentMysteryRewards[idx]) {
+                    const reward = window._currentMysteryRewards[idx];
+                    reward.action(activeTeam);
+                }
+            }, 400);
+        }
+
+        function closeSpecialEventModal() {
+            const modal = document.getElementById('modal-special-event');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        /* ================= BANK SOAL MODAL ================= */
+        function openBankModal() {
+            const modal = document.getElementById('modal-bank-soal');
+            if (modal) modal.classList.remove('hidden');
+            renderQuestionList();
+        }
+
+        function closeBankModal() {
+            const modal = document.getElementById('modal-bank-soal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function setBankTab(tab) {
+            currentBankTab = tab;
+            const tAll = document.getElementById('tab-bank-all');
+            const tR1 = document.getElementById('tab-bank-r1');
+            const tR23 = document.getElementById('tab-bank-r23');
+
+            if (tAll) tAll.className = tab === 'ALL' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950' : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300';
+            if (tR1) tR1.className = tab === 'ROUND1' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950' : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300';
+            if (tR23) tR23.className = tab === 'ROUND23' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950' : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300';
+
+            renderQuestionList();
+        }
+
+        function renderQuestionList() {
+            const totalAll = round1Questions.length + randomQuestionBank.length;
+            const totalEl = document.getElementById('total-q-count');
+            if (totalEl) totalEl.innerText = totalAll;
+
+            const tAll = document.getElementById('tab-bank-all');
+            const tR1 = document.getElementById('tab-bank-r1');
+            const tR23 = document.getElementById('tab-bank-r23');
+            if (tAll) tAll.innerText = `Semua (${totalAll})`;
+            if (tR1) tR1.innerText = `Ronde 1: Paket 6 Tim (${round1Questions.length})`;
+            if (tR23) tR23.innerText = `Ronde 2 & 3: Soal Acak (${randomQuestionBank.length})`;
+
+            const container = document.getElementById('q-list-container');
+            if (!container) return;
+
+            let htmlItems = [];
+
+            if (currentBankTab === 'ALL' || currentBankTab === 'ROUND1') {
+                round1Questions.forEach(q => {
+                    const teamObj = teams.find(t => t.id === q.teamId);
+                    const teamName = teamObj ? teamObj.name : `Tim ${q.teamId}`;
+                    const status = round1CompletedSlots[`${q.teamId}-${q.qNum - 1}`];
+                    htmlItems.push(`
+                        <div class="bg-slate-950 p-3 rounded-xl border border-cyan-900/50 flex justify-between items-center gap-3">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[10px] font-black px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-700/50">RONDE 1 • ${teamName} (Soal #${q.qNum})</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-amber-400 border border-slate-700">${q.category}</span>
+                                    ${status ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400">Sudah Dijawab</span>' : ''}
+                                </div>
+                                <p class="text-sm font-semibold text-slate-200 mt-1">${q.question}</p>
+                                <span class="text-xs text-emerald-400">Kunci: ${q.answer}</span>
+                            </div>
+                        </div>
+                    `);
+                });
+            }
+
+            if (currentBankTab === 'ALL' || currentBankTab === 'ROUND23') {
+                randomQuestionBank.forEach((q, idx) => {
+                    const isUsed = usedRandomQuestionIds.has(q.id);
+                    htmlItems.push(`
+                        <div class="bg-slate-950 p-3 rounded-xl border ${isUsed ? 'border-slate-800/60 opacity-60' : 'border-slate-800'} flex justify-between items-center gap-3">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[10px] font-black px-2 py-0.5 rounded bg-amber-950/70 text-amber-300 border border-amber-700/50">RONDE 2 & 3 #${idx + 1}</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">${q.category}</span>
+                                    ${isUsed 
+                                        ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-red-950/70 text-red-400 border border-red-900/50">Sudah Keluar</span>' 
+                                        : '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-400 border border-emerald-900/50">Tersedia</span>'
+                                    }
+                                </div>
+                                <p class="text-sm font-semibold text-slate-200 mt-1">${q.question}</p>
+                                <span class="text-xs text-emerald-400">Kunci: ${q.answer}</span>
+                            </div>
+                            <button type="button" onclick="deleteQuestion(${q.id})" class="text-slate-500 hover:text-red-400 text-sm p-2 shrink-0" title="Hapus Soal">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    `);
+                });
+            }
+
+            container.innerHTML = htmlItems.join('');
+        }
+
+        function addNewQuestion() {
+            const catEl = document.getElementById('new-q-cat');
+            const textEl = document.getElementById('new-q-text');
+            const ansEl = document.getElementById('new-q-ans');
+
+            const cat = catEl ? catEl.value : 'Umum';
+            const text = textEl ? textEl.value.trim() : '';
+            const ans = ansEl ? ansEl.value.trim() : '';
+
+            if (!text || !ans) return;
+
+            randomQuestionBank.push({
+                id: Date.now(),
+                category: cat,
+                question: text,
+                answer: ans
+            });
+
+            if (textEl) textEl.value = '';
+            if (ansEl) ansEl.value = '';
+            updateRemainingCounter();
+            renderQuestionList();
+            sfx.deal();
+        }
+
+        function deleteQuestion(id) {
+            randomQuestionBank = randomQuestionBank.filter(q => q.id !== id);
+            usedRandomQuestionIds.delete(id);
+            updateRemainingCounter();
+            renderQuestionList();
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
